@@ -12,7 +12,7 @@ const T=x=>x==null?'':typeof x!=='object'?String(x):x[lang]??(lang==='zh-CN'?x['
 const stepName=k=>B.stepNames?.[k]?T(B.stepNames[k]):L(k);
 const name=(e,s)=>{e.title=s;e.setAttribute('aria-label',s);return e};
 const media=s=>'/m/'+s.split('/').map(encodeURIComponent).join('/');
-const scene=id=>B.scenes.find(s=>s.id===id);
+const scene=id=>B.scenes.find(s=>s.id===id),label=s=>`${s.code} ${T(s.title)}`.trim();
 // one mark for a whole scene: something to review wins, then the tick (the final step may still wait), then a ring of finished steps
 const mark=s=>{const v=B.steps.map(k=>s.steps[k]);return v.includes('review')?'review':B.steps.every(k=>s.steps[k]==='ok'||(k==='final'&&s.steps[k]==='todo'))?'ok':v.includes('work')||v.includes('ok')?'part':'todo'};
 const badge=s=>{const m=mark(s),n=B.steps.filter(k=>s.steps[k]==='ok').length;if(m!=='part')return name(ico(m,'s-'+m),L(m));
@@ -34,15 +34,14 @@ function block(b){
  else if(b.type==='table')d.append(el('div',{className:'tw'},el('table',{},...(b.rows||[]).map((r,i)=>el('tr',{},...r.map(c=>el(i?'td':'th',{textContent:T(c)})))))));
  else if(b.type==='link'&&/^https?:\/\//.test(b.href))d.append(el('a',{href:b.href,target:'_blank',rel:'noopener'},ico('link'),T(b.text)||b.href));
  return d}
-function drawScene(s,n){
- const k=pickTab(s),sec=el('section',{id:s.id}),h=el('div',{className:'sh'},el('h2',{textContent:`${n}. ${T(s.title)}`}));
+function drawScene(s){
+ const k=pickTab(s),sec=el('section',{id:s.id}),h=el('div',{className:'sh'},el('h2',{textContent:label(s)}));
  if(s.sec)h.append(el('small',{textContent:`${s.sec} ${L('sec')}`}));
  h.append(el('div',{className:'tabs'},...B.steps.map(x=>{const v=s.steps[x],b=name(el('button',{type:'button',disabled:!has(s,x),'aria-pressed':String(x===k),onclick:()=>{tab[s.id]=x;redraw(s.id)}},ico(x),ico(v,'s-'+v)),stepName(x)+col()+L(v));return b})));
  if(k&&(s.steps[k]==='review'||s.by_user.includes(k))){const y=s.steps[k]==='ok',b=el('button',{type:'button',className:'pass'+(y?' on':''),onclick:()=>approve(s,k,!y)},ico('ok'),L('approve').replace('#',stepName(k)));if(y)name(b,L('undo'));h.append(b)}
  const list=(s.blocks||[]).filter(b=>!b.step||b.step===k);
  sec.append(h,...(list.length?list.map(block):[el('p',{className:'empty',textContent:L('empty')})]));return sec}
-const nOf=s=>B.scenes.indexOf(s)+1;
-function redraw(id){const s=scene(id);$('#'+CSS.escape(id)).replaceWith(drawScene(s,nOf(s)));pins();watch()}
+function redraw(id){const s=scene(id);$('#'+CSS.escape(id)).replaceWith(drawScene(s));pins();watch()}
 
 function draw(){
  document.documentElement.lang=lang;document.title=T(B.title);
@@ -52,13 +51,13 @@ function draw(){
    ico(k,o===N?'s-ok':''),el('span',{className:'w',textContent:stepName(k)}),w.length?el('b',{textContent:w.length}):null,o===N?ico('ok','s-ok'):el('small',{textContent:`${o}/${N}`})),`${stepName(k)}${col()}${L('ok')} ${o}/${N}`+(w.length?`${com()}${L('review')} ${w.length}`:'')))});
  const sel=el('select',{id:'lang',onchange:e=>{lang=e.target.value;store.set('board.lang',lang);close();draw()}},...Object.keys(I18N).map(k=>el('option',{value:k,textContent:I18N[k].lang,selected:k===lang})));sel.setAttribute('aria-label',L('language'));
  $('#top').replaceChildren(el('h1',{textContent:T(B.title)}),flow,name(el('button',{id:'fresh',type:'button',className:'ib new',hidden:B.rev===rev,onclick:reload},ico('reload')),L('reload')),
-  el('button',{id:'listB',type:'button',className:'ib',onclick:()=>{const l=$('#list');l.hidden=!l.hidden}}),el('button',{id:'noteB',type:'button',className:'ib',onclick:()=>mode(!on)}),sel);
+  el('button',{id:'listB',type:'button',className:'ib',onclick:()=>{const l=$('#list');l.hidden=!l.hidden}}),el('button',{id:'noteB',type:'button',className:'ib',onclick:()=>on?finish():mode(true)}),sel);bell();
  const side=$('#side'),g=B.groups||[{scenes:B.scenes.map(s=>s.id)}];side.setAttribute('aria-label',L('menu'));
  side.replaceChildren(...g.flatMap(x=>[x.title?el('p',{textContent:T(x.title)}):null,...x.scenes.map(scene).filter(Boolean).map(s=>el('a',{href:'#'+s.id,onclick:e=>{e.preventDefault();go(s.id)}},
-  s.thumb?el('img',{src:media(s.thumb),alt:''}):el('span',{className:'no',textContent:nOf(s)}),el('span',{textContent:T(s.title)}),badge(s)))]).filter(Boolean));
+  s.thumb?el('img',{src:media(s.thumb),alt:''}):el('span',{className:'no',textContent:s.code}),el('span',{textContent:T(s.title)}),badge(s),el('b',{className:'code',textContent:s.code})))]).filter(Boolean));
  // an icon that carries meaning must be readable by a screen reader
  side.querySelectorAll('svg').forEach(s=>{s.removeAttribute('aria-hidden');s.setAttribute('role','img')});
- $('#main').replaceChildren(...B.scenes.map((s,i)=>drawScene(s,i+1)));
+ $('#main').replaceChildren(...B.scenes.map(drawScene));
  mode(on);pins();watch();spy()}
 let hold=null;   // videos above grow while they load: stay on the chosen scene until the user scrolls
 for(const k of['wheel','touchstart','pointerdown','keydown'])addEventListener(k,()=>{hold=null},{passive:true,capture:true});
@@ -67,9 +66,14 @@ function setCur(id){cur=id;for(const a of document.querySelectorAll('#side a')){
  if(y){const S=$('#side'),r=a.getBoundingClientRect(),b=S.getBoundingClientRect();if(r.top<b.top||r.bottom>b.bottom)S.scrollTop+=r.top-b.top-b.height/2;if(r.left<b.left||r.right>b.right)S.scrollLeft+=r.left-b.left-20}}}
 function spy(){if(!B||performance.now()<lock)return;let k=B.scenes[0]?.id;for(const s of document.querySelectorAll('section'))if(s.getBoundingClientRect().top<=innerHeight*.35)k=s.id;if(k&&k!==cur)setCur(k)}
 
-const send=async(u,x)=>{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(x)});if(!r.ok)throw Error((await r.json()).error)};
+const send=async(u,x)=>{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(x)});const j=await r.json();if(!r.ok)throw Error(j.error);return j};
 const get=async()=>{const r=await fetch('/api/board'),j=await r.json();if(!r.ok)throw Error(j.error);return j};
-async function reload(){const y=scrollY,d=await get();B=d.board;rev=B.rev;notes=d.notes;seen=JSON.stringify(notes);close();draw();scrollTo({top:y,behavior:'instant'})}
+async function reload(){const y=scrollY,d=await get();B=d.board;rev=B.rev;notes=d.notes;who=d.agent;seen=JSON.stringify(notes);close();draw();scrollTo({top:y,behavior:'instant'})}
+// small and honest: is an agent waiting for the notes, or not
+let who='';const bell=()=>{const n=$('#noteB');if(!n)return;let b=$('#agent');if(!b){b=el('span',{id:'agent',role:'status'});n.before(b)}b.hidden=!who;b.className=who;b.replaceChildren(...(who?[el('i'),el('span',{textContent:L('agent_'+who)})]:[]))};
+// leaving the notes is the signal for the agent; unsaved words are never lost on the way
+async function finish(){const t=ed?.querySelector('textarea');if(t&&t.value.trim()&&t.value!==t.defaultValue){t.focus();return toast(L('unsaved'))}
+ close();mode(false);try{const r=await send('/api/done',{}),n=r.notes+r.approvals;if(n){who=r.agent;bell();toast(L(r.agent==='listening'?'sent':'kept').replace('#',n))}}catch{toast(L('unsent'))}}
 let say;const toast=t=>{clearTimeout(say);const e=$('#tip');e.textContent=t;e.hidden=false;say=setTimeout(()=>mode(on),3500)};
 async function approve(s,k,v){try{await send('/api/approve',{scene:s.id,step:k,on:v,stamp:s.stamps[k]});s.steps[k]=v?'ok':'review';s.by_user=v?[...s.by_user,k]:s.by_user.filter(x=>x!==k);tab[s.id]=k;const y=scrollY;draw();scrollTo({top:y,behavior:'instant'})}
  catch(e){if(e.message==='changed'){$('#fresh').hidden=false;toast(L('changed'))}else toast(L('failed'))}}
@@ -95,7 +99,7 @@ const rect=e=>{const r=boxOf(e);return{x:r.left+scrollX,y:r.top+scrollY,w:r.widt
 const put=(e,x,y,w,h)=>{Object.assign(e.style,{left:x+'px',top:y+'px'});if(w!=null)Object.assign(e.style,{width:w+'px',height:h+'px'})};
 const find=n=>{const s=n.scene&&document.getElementById(n.scene),d=scene(n.scene);if(!s||!d||(n.step&&pickTab(d)!==n.step))return null;if(n.src)return[...s.querySelectorAll('[data-src]')].find(e=>e.dataset.src===n.src)||null;
  return[...s.querySelectorAll(n.tag||'p')].find(e=>clean(e.textContent).slice(0,200)===n.snip)||null};
-const where=n=>{const s=scene(n.scene);return[s?T(s.title):n.scene,n.step&&B.steps.includes(n.step)?stepName(n.step):'',n.t!=null?mmss(n.t):n.src?'':clean(n.quote||n.snip).slice(0,40)].filter(Boolean).join(' / ')};
+const where=n=>{const s=scene(n.scene);return[s?label(s):n.scene,n.step&&B.steps.includes(n.step)?stepName(n.step):'',n.t!=null?mmss(n.t):n.src?'':clean(n.quote||n.snip).slice(0,40)].filter(Boolean).join(' / ')};
 function pins(){layer.replaceChildren();for(const n of notes){let e=find(n);if(!e)continue;const shut=e.closest('details:not([open])');if(shut)e=shut.querySelector('summary');const r=rect(e),d=n.status==='done'?' done':'';if(!r.w||(d&&n.id!==peek))continue;   // finished notes stay out of the way until opened from the list
   if(n.w){const b=el('div',{className:'box'+d});put(b,r.x+n.x*r.w,r.y+n.y*r.h,n.w*r.w,n.h*r.h);layer.append(b)}
   const p=name(el('button',{type:'button',className:'pin'+d,textContent:n.n,onclick:()=>show(n)}),`${L('note')} ${n.n}${col()}${n.text}`);put(p,Math.max(17,Math.min(r.x+n.x*r.w,document.documentElement.clientWidth-17)),r.y+n.y*r.h);layer.append(p)}
@@ -105,7 +109,7 @@ function show(n,scroll){const s=scene(n.scene);if(scroll&&s&&n.step&&has(s,n.ste
  const e=find(n);if(e){e.closest('details')?.setAttribute('open','');if(scroll)e.scrollIntoView({block:'center',behavior:'instant'});if(n.t!=null&&e.tagName==='VIDEO'){e.pause();e.currentTime=n.t}}
  const r=e&&boxOf(e);edit(n,r?r.left+n.x*r.width:innerWidth/2,r?r.top+n.y*r.height:innerHeight/3);if(n.status==='done'){peek=n.id;pins()}}
 function close(){ed?.remove();ed=null;if(peek){peek=null;pins()}}
-function edit(n,x,y){close();const old=!!n.n,ta=el('textarea',{value:n.text||'',placeholder:L('what')}),err=el('p',{className:'err',hidden:true,role:'alert'});ta.setAttribute('aria-label',L('what'));let busy=false;
+function edit(n,x,y){close();const old=!!n.n,ta=el('textarea',{defaultValue:n.text||'',placeholder:L('what')}),err=el('p',{className:'err',hidden:true,role:'alert'});ta.setAttribute('aria-label',L('what'));let busy=false;
  const push=async z=>{if(busy)return;busy=true;try{await send('/api/note',z);const d=await get();notes=d.notes;seen=JSON.stringify(notes);close();pins()}catch{err.hidden=false;err.textContent=L('failed')}busy=false};
  const save=()=>{const t=ta.value.trim();if(!t)return ta.focus();if(old&&t===n.text)return close();push({...n,text:t})};
  ta.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();save()}};
@@ -126,11 +130,11 @@ addEventListener('pointerup',e=>{const a=drag;drag=null;if(!a||!on)return;hov.hi
  if(isM(t)){n.src=t.dataset.src;if(t.tagName==='VIDEO')n.t=+t.currentTime.toFixed(2)}else{n.snip=clean(t.textContent).slice(0,200);if(q)n.quote=q.slice(0,500)}edit(n,e.clientX,e.clientY)},true);
 for(const k of['click','dblclick'])addEventListener(k,e=>{if(!skip(e)){e.preventDefault();e.stopPropagation()}},true);
 addEventListener('dragstart',e=>{if(on)e.preventDefault()},true);
-addEventListener('keydown',e=>{if(e.key!=='Escape'||zd.open)return;if(ed)close();else if(!list.hidden)list.hidden=true;else if(on)mode(false)});
+addEventListener('keydown',e=>{if(e.key!=='Escape'||zd.open)return;if(ed)close();else if(!list.hidden)list.hidden=true;else if(on)finish()});
 let raf;const re=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(B)pins()})},ro=new ResizeObserver(()=>{re();if(hold){lock=performance.now()+300;document.getElementById(hold)?.scrollIntoView({behavior:'instant'})}});function watch(){ro.disconnect();ro.observe($('#main'))}
 addEventListener('resize',re);addEventListener('scroll',spy,{passive:true});document.addEventListener('toggle',re,true);
-async function poll(){if(document.hidden||!B)return;try{const d=await get(),k=JSON.stringify(d.notes);if(d.board.rev!==rev)$('#fresh').hidden=false;if(k!==seen&&!ed){seen=k;notes=d.notes;pins()}}catch{}}
-(async()=>{try{const d=await get();B=d.board;notes=d.notes;rev=B.rev;seen=JSON.stringify(notes)}catch(e){lang=/^zh-(CN|SG|Hans)/i.test(navigator.language)?'zh-CN':navigator.language.startsWith('zh')?'zh-TW':'en';$('#main').append(el('p',{className:'err',textContent:e instanceof TypeError?L('offline'):e.message}));return}
+async function poll(){if(document.hidden||!B)return;try{const d=await get(),k=JSON.stringify(d.notes);if(d.agent!==who){who=d.agent;bell()}if(d.board.rev!==rev)$('#fresh').hidden=false;if(k!==seen&&!ed){seen=k;notes=d.notes;pins()}}catch{}}
+(async()=>{try{const d=await get();B=d.board;notes=d.notes;who=d.agent;rev=B.rev;seen=JSON.stringify(notes)}catch(e){lang=/^zh-(CN|SG|Hans)/i.test(navigator.language)?'zh-CN':navigator.language.startsWith('zh')?'zh-TW':'en';$('#main').append(el('p',{className:'err',textContent:e instanceof TypeError?L('offline'):e.message}));return}
  const w=[new URLSearchParams(location.search).get('lang'),store.get('board.lang'),B.lang,/^zh-(CN|SG|Hans)/i.test(navigator.language)?'zh-CN':navigator.language.startsWith('zh')?'zh-TW':'en'];lang=w.find(x=>I18N[x])||'en';
  draw();if(location.hash&&scene(location.hash.slice(1)))go(location.hash.slice(1));setInterval(poll,4000);document.addEventListener('visibilitychange',poll)})();
 })();

@@ -19,7 +19,7 @@
   live-check <project> [--char ID] [--pose P]   show what live motion will move -> out/live_check_<id>.png
   layers <picture> --names "back hair" "body" --yes     Gemini API layer decomposition (transparent full-canvas PNGs)
 
-  board  new|serve|status|reply|check <folder>   review board: scenes, prompts and clips on one page, with notes and approvals
+  board  new|serve|wait|status|reply|check <folder>   review board: scenes, prompts and clips on one page, with notes and approvals
 
   vlog mode (live-action plate + drawn character; needs: pip install -r requirements-vlog.txt)
   track  <project> [--sigma 0.8] [--debug-video out/track_debug.mp4]   measure the camera move of the plate
@@ -37,7 +37,9 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ["board"]:              # lives in the skill folder, so that folder also works on its own
         import runpy
-        f = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".claude", "skills", "film-review-board", "scripts", "board.py")
+        f = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".claude", "skills", "notebridge-film", "scripts", "board.py")
+        if not os.path.isfile(f):
+            sys.exit("NoteBridge is not in this package. Get it from https://github.com/lovemage/xsheet-studio (branch notebridge-film or notebridge-game).")
         return runpy.run_path(f)["main"](argv[1:])
     ap = argparse.ArgumentParser(prog="python -m xsheet", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
