@@ -74,7 +74,7 @@ Steps and prompts to copy: [host-mode.en.md](host-mode.en.md), [shots.json](../e
 
 - No people in the background.
 - Leave clean space where characters will stand.
-- Anything characters stand behind (a counter, a table) should have a clear straight front edge. Cut it out later with **Scene → Occluders**.
+- Anything characters stand behind (a counter, a table) should have a clear straight front edge. Add a polygon to `occluders` in `project.json`, then adjust it under **Scene → Occluders (advanced)**.
 
 ## Template replacements
 
@@ -82,5 +82,5 @@ To swap a costume, hair colour or animal, **edit each original drawing**: keep t
 
 ## Voices
 
-Use any TTS or your own recordings, one file per line. Add them under **Assets → Dialogue** and the mouth shapes are computed for you.
+Use any TTS or your own recordings, one file per line. Put them in `audio/lines/`, list them under `dialogue` in `project.json`, then run `python -m xsheet build <project>` to compute the mouth shapes.
 `python -m xsheet tts <project>` can generate lines that carry a `tts` block (fal.ai MiniMax, needs `FAL_KEY`).

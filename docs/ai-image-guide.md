@@ -80,7 +80,7 @@ Using <stand_closed.png> as the character reference, draw frame <n> of an 8-fram
 
 - **不要有人物**。
 - 預留角色會站的位置，畫面要乾淨。
-- 會「擋住角色」的東西（櫃檯、桌子），前緣最好是清楚的直線，之後在「場景 → 遮擋」用多邊形切出來。
+- 會「擋住角色」的東西（櫃檯、桌子），前緣最好是清楚的直線，在 `project.json` 的 `occluders` 加上多邊形，再到編輯器「場景 → 遮擋（進階）」微調。
 - 跟角色同一個畫風（日系動畫背景美術）。
 
 ```
@@ -101,5 +101,5 @@ Edit this image. Replace the cat with a chubby shiba inu in exactly the same pos
 
 ## 配音
 
-任何 TTS 或自己錄都可以，一句一個檔案（mp3／wav）。在「素材 → 台詞」加入後，嘴型會自動計算。
+任何 TTS 或自己錄都可以，一句一個檔案（mp3／wav）。放進 `audio/lines/`，寫進 `project.json` 的 `dialogue`，再執行 `python -m xsheet build <專案>`，嘴型會自動計算。
 想用指令一次生成，可以在台詞上加 `tts` 設定，然後執行 `python -m xsheet tts <專案>`（使用 fal.ai MiniMax，需要 `FAL_KEY`）。

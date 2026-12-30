@@ -7,7 +7,11 @@ Choose the lowest-friction mode your environment supports:
 2. **Mode B — Local HTTP REST API** *(Recommended for n8n, Dify, remote/sandboxed automation)*
 3. **Mode C — Browser / Playwright** *(Recommended when visually driving or recording the editor UI)*
 
-> **Before you animate anything, load the animation-principles skill** — `.claude/skills/animation-principles/SKILL.md`
+> **Pick the track first.** Animation from still drawings (`project.json`): load `animation-principles` and use Mode A, B or C below.
+> Story film with a video model (Kling, Veo, Runway, Seedance…): load `ai-film-workflow` and `film-review-board`.
+> Game, or anything else a person has to look at and approve: load `film-review-board` and start with `python -m xsheet board new <folder> --game`.
+
+> **Before you animate anything in `project.json`, load the animation-principles skill** — `.claude/skills/animation-principles/SKILL.md`
 > (Claude Code picks it up automatically; other agents: read the file). Full rationale and starting numbers:
 > `docs/animation-principles.md`. Every field: `docs/project-format.md`. Worked example with a BEFORE/AFTER variant:
 > `examples/principles-demo`. A project is not done until `validate` shows no `anim:` warnings (or each one is justified),
@@ -19,6 +23,10 @@ Choose the lowest-friction mode your environment supports:
 |---|---|
 | `AGENTS.md` (this file) | Entry point: modes, CLI, REST, browser bridge |
 | `.claude/skills/animation-principles/SKILL.md` | **How to animate**: timing table, easing, arcs, squash, follow-through, accents, acting, sound, verification |
+| `.claude/skills/film-review-board/SKILL.md` | **How to work with the user**: review board page (`python -m xsheet board`), notes, approvals |
+| `.claude/skills/ai-film-workflow/SKILL.md` | Story films made with a video model: references, prompts, checking takes |
+| `examples/review-board` | A small review board for a film, three scenes |
+| `examples/review-board-game` | The same for a game, with the playable game in `play/index.html` |
 | `docs/animation-principles.md` | The why and the numbers behind the skill (measured from KANA's BEFORE/AFTER video) |
 | `docs/project-format.md` | Every `project.json` / `variants.json` field |
 | `docs/agent-guide.md` | Copy-paste prompts and tutorials (繁中 / English) |
@@ -138,7 +146,7 @@ For detailed tutorials and copy-paste user prompts, see [docs/agent-guide.md](do
 
 ---
 
-## Code-Driven Motion & Effects (Momotaro Cel-Animation Extensions)
+## Code-Driven Motion & Effects
 
 Zero video-generation AI required — combine static AI layers with declarative code-driven motion in `project.json`:
 - **Animated Props (`props[].motion` & `props[].frames`)**:

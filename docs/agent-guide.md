@@ -1,4 +1,4 @@
-# AI Agent 使用教程（繁體中文 / English）
+# AI Agent 使用教學（繁體中文 / English）
 
 `xsheet-studio` 的核心是純文字的 `project.json`（＋選用 `variants.json`），搭配無頭 CLI、本機 REST API 與瀏覽器 `window.__xsheet` 控制介面，因此 **任何 AI Agent（Claude Code、Codex、Antigravity、Cursor、Playwright Agent、n8n / Dify 工作流）** 都可以完整操作，從建專案、算嘴型、視覺自檢到匯出 16:9 與 9:16 成片全自動完成。
 
@@ -16,6 +16,11 @@
 
 ### 3. 用 Nano Banana 3 做分層主持人
 > 「請先閱讀 `docs/host-mode.md`，參考 `examples/host-demo` 的 `shots.json`，幫我的專案做一個新主持人：＿＿（描述角色）。先用 `gen` 生出基礎圖給我看，我確認後再生其他圖。`host-build` 完成後打開 `out/host_<id>.png` 檢查每一隻手和邊緣，有問題的圖用 `--redo` 重畫。需要付費的 `--yes` 先問我。」
+
+### 4. 用審片板做影片或遊戲
+> 影片：「請先閱讀 `.claude/skills/ai-film-workflow/SKILL.md` 和 `.claude/skills/film-review-board/SKILL.md`，幫我做一支＿＿秒的短片，主題是＿＿。每一步都放到審片板，我通過後才做下一步。需要花點數的先問我。」
+
+> 遊戲：「請先閱讀 `.claude/skills/film-review-board/SKILL.md`，參考 `examples/review-board-game`，幫我做一個小遊戲：＿＿。先把玩法計畫放上審片板，我通過後再出畫面，畫面通過後才寫程式。」
 
 ---
 
