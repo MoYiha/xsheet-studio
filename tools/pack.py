@@ -29,7 +29,7 @@ def packages():
         r = {f[len(home):]: f for f in files if f.startswith(home)}
         r.update({"example/" + f[len(example):]: f for f in files if f.startswith(example)})
         r.update({"LICENSE": "LICENSE"}); r.update(dict(more)); return r
-    away = (FILM, GAME, SKILLS + "ai-film-workflow/", "examples/notebridge-", "tools/", "tests/test_board.py", "docs/notebridge", "README")
+    away = (FILM, GAME, SKILLS + "ai-film-workflow/", "examples/notebridge-", "tools/", "tests/test_board.py", "docs/notebridge", "docs/cel-editor", "README")
     cel = {f: f for f in files if not f.startswith(away)}
     cel["README.md"], cel["README.en.md"] = "docs/cel-editor.md", "docs/cel-editor.en.md"
     return {
