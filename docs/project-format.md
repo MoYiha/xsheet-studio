@@ -131,7 +131,8 @@ Gestures less than 0.46 s apart go straight from one to the next.
   "tts": { "provider": "fal-ai/minimax/speech-2.8-hd", "voice_id": "female-shaonv", "speed": 1.0, "emotion": "neutral" } }
 ```
 
-`cues` are offsets from the start of the line. The editor fills `dur` and `cues` when you add a line, and `python -m xsheet build` recomputes them.
+`cues` are offsets from the start of the line. `python -m xsheet build` computes `dur` and `cues` from the audio.
+`"text2": "…"` adds a second, smaller subtitle line (its size is `subtitles.size2`).
 
 ### Props and occluders
 
@@ -142,6 +143,8 @@ Gestures less than 0.46 s apart go straight from one to the next.
 
 { "id": "counter", "poly": [[914, 645], [1920, 645], [1920, 972], [914, 972]], "z": 20 }   // cut from the background
 ```
+
+A prop can also play several pictures and change colour: `"frames": ["assets/sfx/splash_1.png", "assets/sfx/splash_2.png"], "fps": 12` (instead of `src`), `"hue_shift": 40` or `"hue_keyframes": [[0, 0], [4, 140]]` (seconds, degrees). Characters take the two hue fields too.
 
 Animated props (all optional, see docs/animation-principles.md):
 
@@ -200,6 +203,8 @@ contact frame.
 | `saturation`, `haze`, `haze_rgb`, `vignette` | grade |
 | `dapple_amount`, `dapple_box`, `sun_rgb` | moving leaf-shadow sunlight inside a box |
 | `lamps` | `[[x, y, radius, strength], ...]` warm glows |
+| `water_ripple` | `{ "y_from": 600, "y_to": 1080, "amp": 6, "freq": 0.06, "speed": 3.2 }` waves on water in the background |
+| `cctv` | `{ "tint_rgb": [130, 240, 175], "scanline_alpha": 0.22, "grain": 0.04, "amount": 0.85 }` security camera look |
 | `lamp_min`, `lamp_max`, `lamp_rgb` | lamp strength at start / end, colour |
 
 ### Vertical 9:16

@@ -5,9 +5,131 @@
 
 [English README](README.en.md)
 
-![XSheet Studio v2.2：為 Nano Banana 3 優化](docs/cover.png)
+![XSheet Studio 的輸出範例](docs/cover.png)
 
-## 最新更新：v2.2 為 Nano Banana 3 優化
+## 三種用法，先選一種
+
+| 你想做什麼 | 做法 | 從這裡開始 |
+|---|---|---|
+| 對話劇、教學主持人、實拍 Vlog 加角色。角色固定，改幾次都免費 | **賽璐珞動畫**：靜態圖加程式 | `python -m xsheet serve examples/milk-tea` |
+| 用 Kling、Veo、Runway、Seedance 等影片模型做故事短片 | **AI 影片流程**：Agent 製作，你在審片板上審核 | `python -m xsheet board serve examples/review-board` |
+| 請 AI 做遊戲 | **審片板（遊戲版）**：計畫、畫面、製作、定稿都在同一頁審核 | `python -m xsheet board serve examples/review-board-game` |
+
+三種可以一起用：對話用賽璐珞動畫，大幅度運鏡用影片模型，最後剪在一起。
+
+## 最新更新：v2.3 審片板與 AI 影片流程
+
+![審片板：上方是固定流程，左邊是劇情分段，每一段都能通過或註記](docs/review-board.jpg)
+
+做影片或做遊戲時，不用再把圖片和提示詞貼到聊天室來回討論。Agent 把每一段放上審片板，你只要看、按「通過」，或直接點在畫面上寫註記。
+
+- **一眼看出進度**：分鏡、提示詞、影片、定稿四步固定在上方。琥珀色的眼睛代表等你審核，綠色打勾代表通過。
+- **註記點在哪裡就是哪裡**：圖片和影片可以拖曳框選，Agent 會收到段落、檔案、秒數和範圍。
+- **點圖片就放大**：可以左右切換，再點一次看原尺寸。
+- **改過就要重看**：檔案或文字一有變動，舊的「通過」自動失效。
+- **三種語言**：繁體中文、簡體中文、English。
+- **兩個 skill**：[`film-review-board`](.claude/skills/film-review-board/SKILL.md) 教 Agent 怎麼跟你溝通，整個資料夾複製到別的專案也能用；[`ai-film-workflow`](.claude/skills/ai-film-workflow/SKILL.md) 是從故事到定稿的製作流程，包含怎麼寫影片提示詞。
+
+```bash
+python -m xsheet board serve examples/review-board        # 影片範例
+python -m xsheet board serve examples/review-board-game   # 遊戲範例，附一個可以玩的小遊戲
+python -m xsheet board new my-film                        # 開一個新的影片審片板
+python -m xsheet board new my-game --game                 # 開一個新的遊戲審片板
+```
+
+![遊戲審片板：計畫、畫面、製作、定稿](docs/review-board-game.jpg)
+
+做自己的作品時，跟 Agent 說：
+
+- 影片：「用 ai-film-workflow 幫我做一支短片，每一步都放到審片板給我看。」
+- 遊戲：「用 film-review-board 幫我做一個小遊戲，先寫計畫，再出畫面，我通過後才開始寫程式。」
+
+看完就在頁面上按「通過」或寫註記，回到對話說一聲「註記好了」，Agent 就會讀到。
+
+## 快速開始
+
+需要：Python 3.9+、[ffmpeg](https://ffmpeg.org/)（在 PATH 裡）、Chrome／Edge／Firefox。
+
+```bash
+git clone https://github.com/lovemage/xsheet-studio.git
+cd xsheet-studio
+pip install -r requirements.txt
+
+# 打開範例（奶茶店對話）
+python -m xsheet serve examples/milk-tea
+```
+
+瀏覽器會自動打開 `http://127.0.0.1:8765/`。按空白鍵播放，再試試拖動角色、在「場景 → 模板」換劇本／換天氣／把貓換成柴犬、拉分解檢視。
+按右上角「匯出 MP4」，影片會出現在 `examples/milk-tea/out/`。
+
+Windows 也可以直接點兩下 `start.bat`。
+
+### 範例裡的模板
+
+| 模板 | 選項 |
+|---|---|
+| 劇本 | 點餐考試篇／飲料名字太羞恥篇／什麼都賣完了篇／結帳連環套路篇（各自帶預設組合） |
+| 天氣與時段 | 晴天／傍晚／雨天／晚上／雨夜 |
+| 店面 | 奶茶小鋪／和風木屋／復古夜市／現代咖啡館 |
+| 廣告旗 | 冰珍珠奶茶／波霸奶茶／椰果珍珠 |
+| 客人造型 | 馬尾淺藍襯衫／粉色鮑伯黃帽 T／原宿糖果風／豹紋名媛風 |
+| 路過的動物 | 胖橘貓／黑貓／柴犬 |
+| 店員 | 男店員（棒球帽、綠圍裙）／女店員（頭巾、磚紅圍裙，連配音一起換） |
+
+指令列也能直接組合輸出，例如批次做不同版本：
+
+```bash
+python -m xsheet render examples/milk-tea --variant script=s3 --variant weather=rainy_night --variant pet=shiba
+```
+
+### 做你自己的片（推薦交給 AI Agent 執行，人類負責審核）
+
+把專案交給任何 Coding Agent（Claude Code、Codex、Antigravity、Cursor…），請它閱讀 [AGENTS.md](AGENTS.md) 與 [AI Agent 使用教學](docs/agent-guide.md)，就能自動完成以下流程：
+
+```bash
+python -m xsheet new my-scene          # 1. 建立空白專案
+# 2. Agent 放入背景、角色透明 PNG 差分（見 docs/ai-image-guide.md）與台詞音檔，寫入 project.json
+python -m xsheet build my-scene --layout --blinks   # 3. 自動量台詞長度、算嘴型、排時間軸、生眨眼
+python -m xsheet validate my-scene --json           # 4. 驗證無缺檔與參考錯誤
+python -m xsheet render my-scene --preview 1 10 25  # 5. 抽幀讓 Agent 視覺自檢
+python -m xsheet serve my-scene                     # 6. 人類打開編輯器審核：調位置／大小／光線／時間軸，一鍵 60fps 匯出
+```
+
+角色圖片命名規則（詳見 [AI 生圖指南](docs/ai-image-guide.md)）：
+```
+stand_closed / stand_half / stand_open / stand_blink  → ☺ default（平常的臉）
+smile_closed, smile_open …                            → ☺ smile（另一組表情）
+walk_01 … walk_08                                     → ▶ walk
+wave_a, wave_b                                        → ▶ wave
+```
+
+### 指令列
+
+```bash
+python -m xsheet render my-scene --fps 60           # 輸出 out/my-scene_60fps.mp4（編輯器預設 60fps）
+python -m xsheet render my-scene --preview 3.5 12   # 只輸出這幾秒的單張圖
+python -m xsheet render my-scene --variant weather=night   # 套用模板後輸出
+python -m xsheet render my-scene --vertical            # 9:16 直式，鏡頭自動跟著說話的人
+python -m xsheet build  my-scene --layout --blinks  # 重新量台詞長度與嘴型、依序排好、產生眨眼
+python -m xsheet tts    my-scene --yes              # （選用）用 fal.ai MiniMax 生成台詞語音，需要 FAL_KEY
+python -m xsheet gen my-scene --char mina            # 用 Nano Banana 3 畫 shots.json 裡缺的圖（agy；--backend print 只印提示詞）
+python -m xsheet host-build my-scene --char mina     # 原圖 → 對齊的圖層＋檢查表，登記成分層主持人
+python -m xsheet pose-sheet poses.png --actions walk:8 jump:4 wave:4   # 火柴人姿勢表
+python -m xsheet sheet my-scene --char mini --src motion.png --grid 4x4 --actions walk:8 jump:4 wave:4   # 一張圖 → 連續動作
+python -m xsheet live-check my-scene --char mina     # 檢查 Live 動作會動到哪些地方
+python -m xsheet board serve my-film                 # 打開審片板（另有 new、check、status、reply）
+python -m xsheet validate my-scene --json           # 檢查缺檔、參考與時間範圍（含 anim: 動畫原則提醒）
+python -m xsheet audit my-scene                     # 擠壓面積守恆、跳躍弧線、同一格重渲是否一致
+python -m xsheet audit my-scene/out/my-scene_30fps.mp4 --deshake --plot audit.png   # 動作曲線：抓出線性等速與太短的停頓
+python -m unittest discover -s tests                # 動畫原則與編輯器預覽一致性的自動測試
+python -m xsheet layers poster.png --names "back hair" "body" --yes   # （選用、付費）用 Gemini API 把一張圖拆成透明圖層
+```
+
+### AI Agent 自動化操作
+
+本專案完全支援 CLI / Coding Agent、HTTP REST API 與 Browser / Playwright Agent（內建 `window.__xsheet` 與 `data-testid`），詳見 [AGENTS.md](AGENTS.md) 與 [AI Agent 使用教學](docs/agent-guide.md)。
+
+## v2.2 專為 Nano Banana 3 最佳化
 
 ![分層主持人與連續動作表的實際輸出](docs/host-demo.gif)
 
@@ -28,7 +150,7 @@ python -m xsheet serve examples/host-demo
 
 ---
 
-## 為什麼要這樣做？
+## 為什麼選擇賽璐珞動畫？
 
 影片生成模型（Sora、Kling、Runway、Veo…）很強，但拿來做「有劇情、有對白、要改很多次」的短片時，會一直遇到同樣的問題：
 人物每一段長得不一樣，衣服會變，背景會飄，嘴型對不上。想改一個小地方，只能整段重新生成，一直抽卡。
@@ -57,7 +179,7 @@ xsheet-studio 換一個方法：**AI 只負責畫「靜態的分層原畫」和�
 
 ### 5. 任何 TTS、任何生圖 AI 都能用
 - **配音**：自己錄、或任何 TTS 模型（ElevenLabs、MiniMax、Azure、OpenAI、GPT-SoVITS⋯⋯）都可以。把聲音檔丟進來，**對齊和嘴型由程式自動處理**，不必另外標時間。
-  範例使用 [fal.ai](https://fal.ai) 上的 **MiniMax speech-2.8-hd** 預設聲線（也附了一鍵生成指令）。<!-- FAL_REFERRAL: 有 fal.ai 推薦連結的話放在這裡 -->
+  範例使用 [fal.ai](https://fal.ai) 上的 **MiniMax speech-2.8-hd** 預設聲線（也附了一鍵生成指令）。
 - **圖片**：Midjourney、GPT image、Gemini、Flux、Stable Diffusion、Codex⋯⋯哪個順手就用哪個。
 xsheet-studio 只提供骨架，**素材、角色、背景、風格都是你的**。
 
@@ -77,7 +199,7 @@ xsheet-studio 只提供骨架，**素材、角色、背景、風格都是你的*
 角色換圖照傳統的「一拍二」（每張圖停 2 格）。運鏡、光線、布料飄動則以 30fps 以上的全幀率平滑運算，跟日本 TV 動畫的做法一樣。
 
 ### 11. 內建「程式碼驅動動態與特效」（零影片 AI 也能拍出動作感）
-借鏡日本「桃太郎零影片 AI 賽璐珞工法」，在 `project.json` 裡用參數就能直接加上以下動態與特效：
+在 `project.json` 裡用參數就能直接加上以下動態與特效：
 - **道具拋物線／漂浮／旋轉／特效輪播**：`props[].motion`（位移、拋物線、正弦浮動、旋轉、縮放）與 `props[].frames`（多張水花／火花／煙霧 Sprite 循環）。
 - **色相動態變色**：角色與道具支援 `hue_shift` / `hue_keyframes`（不必重畫圖就能讓服裝或發光物件即時變色）。
 - **水面程式碼波動**：`look.water_ripple` 讓單張靜態河面／海面背景即時產生自然水波紋。
@@ -111,7 +233,7 @@ xsheet-studio 只提供骨架，**素材、角色、背景、風格都是你的*
 任何角色都能換進來，不用改程式。Live 動作（連續眨眼／嘴型、擺頭、髮絲）會用到「頭在哪、頭髮是哪些像素」，所以換角色時照這 5 步走：
 
 1. **準備圖**：每個姿勢 4 張、同一張畫布、頭的位置一致：`stand_closed.png`、`stand_half.png`、`stand_open.png`、`stand_blink.png`（`姿勢_嘴型`）。叫 AI「其他地方都不要動，只改嘴巴跟眼睛」；有點偏也沒關係，工具會對齊。
-2. **放進專案**：寫進 `project.json` 的 `characters.<id>.cels / faces`（或在編輯器拖進去），角色加上 `"live": {}`。
+2. **放進專案**：寫進 `project.json` 的 `characters.<id>.cels / faces`，角色加上 `"live": {}`。
 3. **一鍵檢查**：`python -m xsheet live-check <專案> --char <id>` → 產生 `out/live_check_<id>.png`：
    黃框＝會變形的嘴／眼、綠色＝會擺動的頭（點＝轉軸、橫線＝下巴）、洋紅＝會甩的頭髮、青色＝髮帶／圍巾。
    終端機會印出建議的 `"live"` 設定與警告；位置不對就改 `head.pivot / chin / x0 / x1`（原圖像素）。
@@ -149,91 +271,8 @@ Nano Banana 3 改圖時，沒提到的線條幾乎不動（範例 18 張圖的�
 | 物件 | 角色／道具的**大小、位置 X/Y、前後順序**，以及片段／台詞／鏡頭時間微調（其餘收在進階區） |
 | 光線 | **天氣一鍵切換**（晴天／傍晚／雨天／晚上／雨夜）與**角色受光顏色／強度**（細部調色與燈光收在進階區） |
 | 鏡頭 | 推拉鏡頭、**9:16 直式（自動跟拍說話的人）**、字幕開關與字級 |
-| 時間表（律表） | 聲音波形、台詞、每個角色的動作片段、鏡頭；可拖曳、裁切邊緣、雙擊加動作／加推鏡、區間循環 |
+| 時間表（律表） | 聲音波形、台詞、每個角色的動作片段、鏡頭；可拖曳、裁切邊緣、點兩下加動作／加推鏡、區間循環 |
 | 介面操作 | **VS Code 風格佈局**：`Ctrl+B` 收合／拖曳右側欄寬度（按鈕不重排）、`Ctrl+J` 收合下方時間表、`?` 看全部快捷鍵；右上角**一鍵 60fps 匯出 MP4** |
-
----
-
-## 快速開始
-
-需要：Python 3.9+、[ffmpeg](https://ffmpeg.org/)（在 PATH 裡）、Chrome／Edge／Firefox。
-
-```bash
-git clone https://github.com/lovemage/xsheet-studio.git
-cd xsheet-studio
-pip install -r requirements.txt
-
-# 打開範例（奶茶店對話）
-python -m xsheet serve examples/milk-tea
-```
-
-瀏覽器會自動打開 `http://127.0.0.1:8765/`。按空白鍵播放，再試試拖動角色、在「場景 → 模板」換劇本／換天氣／把貓換成柴犬、拉分解檢視。
-按右上角「匯出 MP4」，影片會出現在 `examples/milk-tea/out/`。
-
-Windows 也可以直接雙擊 `start.bat`。
-
-### 範例裡的模板
-
-| 模板 | 選項 |
-|---|---|
-| 劇本 | 點餐考試篇／飲料名字太羞恥篇／什麼都賣完了篇／結帳連環套路篇（各自帶預設組合） |
-| 天氣與時段 | 晴天／傍晚／雨天／晚上／雨夜 |
-| 店面 | 奶茶小鋪／和風木屋／復古夜市／現代咖啡館 |
-| 廣告旗 | 冰珍珠奶茶／波霸奶茶／椰果珍珠 |
-| 客人造型 | 馬尾淺藍襯衫／粉色鮑伯黃帽 T／原宿糖果風／豹紋名媛風 |
-| 路過的動物 | 胖橘貓／黑貓／柴犬 |
-| 店員 | 男店員（棒球帽、綠圍裙）／女店員（頭巾、磚紅圍裙，連配音一起換） |
-
-指令列也能直接組合輸出，例如批次做不同版本：
-
-```bash
-python -m xsheet render examples/milk-tea --variant script=s3 --variant weather=rainy_night --variant pet=shiba
-```
-
-### 做你自己的片（推薦交給 AI Agent 執行，人類負責審核）
-
-把專案交給任何 Coding Agent（Claude Code、Codex、Antigravity、Cursor…），請它閱讀 [AGENTS.md](AGENTS.md) 與 [AI Agent 使用教程](docs/agent-guide.md)，就能自動完成以下流程：
-
-```bash
-python -m xsheet new my-scene          # 1. 建立空白專案
-# 2. Agent 放入背景、角色透明 PNG 差分（見 docs/ai-image-guide.md）與台詞音檔，寫入 project.json
-python -m xsheet build my-scene --layout --blinks   # 3. 自動量台詞長度、算嘴型、排時間軸、生眨眼
-python -m xsheet validate my-scene --json           # 4. 驗證無缺檔與參考錯誤
-python -m xsheet render my-scene --preview 1 10 25  # 5. 抽幀讓 Agent 視覺自檢
-python -m xsheet serve my-scene                     # 6. 人類打開編輯器審核：調位置／大小／光線／時間軸，一鍵 60fps 匯出
-```
-
-角色圖片命名規則（詳見 [AI 生圖指南](docs/ai-image-guide.md)）：
-```
-stand_closed / stand_half / stand_open / stand_blink  → ☺ default（平常的臉）
-smile_closed, smile_open …                            → ☺ smile（另一組表情）
-walk_01 … walk_08                                     → ▶ walk
-wave_a, wave_b                                        → ▶ wave
-```
-
-### 指令列
-
-```bash
-python -m xsheet render my-scene --fps 60           # 輸出 out/my-scene_60fps.mp4（編輯器預設 60fps）
-python -m xsheet render my-scene --preview 3.5 12   # 只輸出這幾秒的單張圖
-python -m xsheet render my-scene --variant weather=night   # 套用模板後輸出
-python -m xsheet render my-scene --vertical            # 9:16 直式，鏡頭自動跟著說話的人
-python -m xsheet build  my-scene --layout --blinks  # 重新量台詞長度與嘴型、依序排好、產生眨眼
-python -m xsheet tts    my-scene --yes              # （選用）用 fal.ai MiniMax 生成台詞語音，需要 FAL_KEY
-python -m xsheet gen my-scene --char mina            # 用 Nano Banana 3 畫 shots.json 裡缺的圖（agy；--backend print 只印提示詞）
-python -m xsheet host-build my-scene --char mina     # 原圖 → 對齊的圖層＋檢查表，登記成分層主持人
-python -m xsheet pose-sheet poses.png --actions walk:8 jump:4 wave:4   # 火柴人姿勢表
-python -m xsheet sheet my-scene --char mini --src motion.png --grid 4x4 --actions walk:8 jump:4 wave:4   # 一張圖 → 連續動作
-python -m xsheet validate my-scene --json           # 檢查缺檔、參考與時間範圍（含 anim: 動畫原則提醒）
-python -m xsheet audit my-scene                     # 擠壓面積守恆、跳躍弧線、同一格重渲是否一致
-python -m xsheet audit my-scene/out/my-scene_30fps.mp4 --deshake --plot audit.png   # 動作曲線：抓出線性等速與太短的停頓
-python -m unittest discover -s tests                # 動畫原則與編輯器預覽一致性的自動測試
-python -m xsheet layers poster.png --names "back hair" "body" --yes   # （選用、付費）用 Gemini API 把一張圖拆成透明圖層
-```
-
-### AI Agent 自動化操作
-
-本專案完全支援 CLI / Coding Agent、HTTP REST API 與 Browser / Playwright Agent（內建 `window.__xsheet` 與 `data-testid`），詳見 [AGENTS.md](AGENTS.md) 與 [AI Agent 使用教程](docs/agent-guide.md)。
 
 ---
 
@@ -263,10 +302,10 @@ AI 生成（一次）                     xsheet-studio（不限次數、本機�
 
 `examples/host-demo/` 的角色 Mina 由 Nano Banana 3 生成（Antigravity CLI 與 Gemini 網頁），背景由程式繪製。
 
+## 🎬 實拍 Vlog 虛實融合模式（v2）
+
+把卡通角色「站進」手機實拍的影片裡：影片底板、逐格鏡頭追蹤、從實拍切出的樹林／前景遮罩（字藏在樹後、人被前景擋住）、水面倒影字、地面透視字、自動環境光＋Light Wrap＋輪廓光、腳底陰影，以及 3D 五層爆炸拆解與透明背景主持人輸出。全程不用影片生成 AI。說明：[docs/vlog-mode.md](docs/vlog-mode.md)（`pip install -r requirements-vlog.txt`）。
+
 ## 授權
 
 程式碼：MIT License（見 [LICENSE](LICENSE)）。
-
-## 🎬 實拍 Vlog 虛實融合模式（v2）
-
-把卡通角色「站進」手機實拍的影片裡：影片底板、逐格鏡頭追蹤、從實拍摳出的樹林/前景遮罩（字藏在樹後、人被前景擋住）、水面倒影字、地面透視字、自動環境光＋Light Wrap＋輪廓光、腳底陰影，以及 3D 五層爆炸拆解與透明背景主持人輸出。全程不用影片生成 AI。說明：[docs/vlog-mode.md](docs/vlog-mode.md)（`pip install -r requirements-vlog.txt`）。
