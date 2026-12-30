@@ -1,281 +1,143 @@
-# xsheet-studio
+# NoteBridge
 
-**Turn AI-generated *still images* into cel animation you can actually direct.**
-Stop re-rolling video models: characters, sets, light, weather, blocking and even the script become sliders and swappable templates.
+**Look at the work on one web page, leave notes on it, and your AI agent wakes up and fixes them.**
+For films and for games. One button does most of it: Note.
 
 [中文說明](README.md)
 
-![XSheet Studio example output](docs/cover.png)
+![NoteBridge: a note on a picture wakes the AI agent](docs/notebridge-cover.jpg)
 
-## Three ways to work: pick one
+## The problem it solves
 
-| You want | Way | Start here |
+Making a film or a game with an AI agent usually means jumping between VS Code, a terminal, folders and a video player, and describing things in words: "the left hand in the third picture".
+
+NoteBridge puts all of it on one page:
+
+| The usual way | With NoteBridge |
+|---|---|
+| Pictures, prompts and clips in different folders | Pictures, prompt, clip and final cut of each scene on one page |
+| Describe in words what is wrong | Click on it, or drag a box on a picture or video |
+| Ten changes, ten messages | Write all notes, and the agent does them in one go |
+| Go back to the terminal and type before anything happens | Press "Finish notes" and the agent wakes up by itself |
+| Forget which version was approved | "Approve" is recorded, and ends by itself when the content changes |
+
+Keep one terminal or VS Code window open for the agent to work in. You look and decide.
+
+## How it works
+
+![A box around the jacket, with a note about what to change](docs/notebridge-note.en.jpg)
+
+1. **The agent puts its work on the page** and starts listening. The top bar says "Agent is listening".
+2. **You press Note**, click a picture, video or sentence, and write what should change. Press "Approve" where it is fine.
+3. **You press Finish notes.** The agent wakes up in about a second and reads the scene, file, second and marked area of every note.
+4. **The agent answers each note**, the page offers the new version, and you look again.
+
+While it waits, a small program watches a local file. Waiting costs no tokens.
+
+![After Finish notes the page says the agent is reading](docs/notebridge-sent.en.jpg)
+
+## Pick a download
+
+| Package | For | Only this one |
 |---|---|---|
-| Dialogue, a teaching host, a character in a real vlog. Same character every time, free to change | **Cel animation**: stills plus code | `python -m xsheet serve examples/milk-tea` |
-| A story film with a video model such as Kling, Veo, Runway or Seedance | **AI film workflow**: the agent makes it, you review it on a board | `python -m xsheet board serve examples/review-board` |
-| A game made by an AI agent | **Review board for games**: plan, visuals, build and final on one page | `python -m xsheet board serve examples/review-board-game` |
+| **NoteBridge for films** | Shorts, animation, vlogs, ads, tutorials. Steps: storyboard → prompt → video → final | [ZIP](https://github.com/lovemage/xsheet-studio/releases/latest/download/notebridge-film.zip) |
+| **NoteBridge for games** | Browser games, mini games, prototypes. Steps: plan → visuals → build → final | [ZIP](https://github.com/lovemage/xsheet-studio/releases/latest/download/notebridge-game.zip) |
+| **Cel animation editor** | Directable animation from AI stills | [ZIP](https://github.com/lovemage/xsheet-studio/releases/latest/download/cel-editor.zip) |
+| **All in one** | All three | [ZIP](https://github.com/lovemage/xsheet-studio/releases/latest/download/all-in-one.zip) |
 
-They mix well: dialogue as cel animation, big camera moves from a video model, cut together at the end.
+Both NoteBridge packages need only Python 3.9+ and nothing to install. The page is the same; the steps and the instructions for the agent differ.
 
-## What's new: v2.3, review board and AI film workflow
+### With git clone
 
-![review board: fixed steps on top, scenes on the left, approve or note each one](docs/review-board.jpg)
-
-Making a film or a game with an AI agent no longer means pasting pictures and prompts into chat. The agent puts every scene on the review board. You look, press Approve, or click on the picture and write a note.
-
-- **Progress at a glance**: storyboard, prompt, video and final cut stay on top. An amber eye waits for you, a green tick is approved.
-- **Notes land where you click**: drag on a picture or video to mark an area. The agent gets the scene, file, second and area.
-- **Click a picture to enlarge it**: step through the pictures, click again for the real size.
-- **Changed means look again**: when a file or text changes, its old approval no longer counts.
-- **Three languages**: English, Traditional Chinese, Simplified Chinese.
-- **Two skills**: [`film-review-board`](.claude/skills/film-review-board/SKILL.md) teaches the agent how to work with you, and its folder can be copied into any project. [`ai-film-workflow`](.claude/skills/ai-film-workflow/SKILL.md) covers the way from story to final cut, including how to write video prompts.
+Run the line you need inside your own project folder:
 
 ```bash
-python -m xsheet board serve examples/review-board        # film example
-python -m xsheet board serve examples/review-board-game   # game example, with a small game you can play
-python -m xsheet board new my-film                        # a new board for a film
-python -m xsheet board new my-game --game                 # a new board for a game
+# films
+git clone -b notebridge-film --single-branch --depth 1 https://github.com/lovemage/xsheet-studio.git .claude/skills/notebridge-film
+
+# games
+git clone -b notebridge-game --single-branch --depth 1 https://github.com/lovemage/xsheet-studio.git .claude/skills/notebridge-game
+
+# cel animation editor
+git clone -b cel-editor --single-branch --depth 1 https://github.com/lovemage/xsheet-studio.git xsheet-cel-editor
+
+# all in one
+git clone --depth 1 https://github.com/lovemage/xsheet-studio.git
 ```
 
-![review board for a game: plan, visuals, build, final](docs/review-board-game.jpg)
+## Start in three minutes
 
-For your own work, tell your agent:
+**1. Give the skill to your agent**
 
-- Film: "Use ai-film-workflow to make a short film, and put every step on the review board for me."
-- Game: "Use film-review-board to make a small game. Write the plan, then show me the visuals, and start coding only after I approve."
+- Claude Code: put it in `.claude/skills/` (the commands above already do) and it is found automatically.
+- Codex, Cursor, Antigravity and others: ask the agent to read `SKILL.md` in that folder first.
 
-Approve or leave notes on the page, then say "notes are done" in the chat. The agent reads them from there.
+**2. Tell the agent**
 
-## Quick start
+> Film: "Use notebridge-film to make a 60-second short about ___. Put every step on the page for my notes, and go on only after I approve. Ask me before anything that costs money."
 
-You need Python 3.9+, [ffmpeg](https://ffmpeg.org/) on PATH, and Chrome, Edge or Firefox.
+> Game: "Use notebridge-game to make a small game: ___. Plan first, then the screens. Write code only after I approve them."
+
+**3. Look, leave notes, press Finish notes**
+
+To see the page first, open the example:
 
 ```bash
-git clone https://github.com/lovemage/xsheet-studio.git
-cd xsheet-studio
+python .claude/skills/notebridge-film/scripts/board.py serve .claude/skills/notebridge-film/example
+```
+
+In the all-in-one package: `python -m xsheet board serve examples/notebridge-film` (or `examples/notebridge-game`).
+
+## How an agent connects
+
+Everything is in the [film SKILL.md](.claude/skills/notebridge-film/SKILL.md) and the [game SKILL.md](.claude/skills/notebridge-game/SKILL.md). The heart of it is one command:
+
+```bash
+python board.py wait my-board     # sleeps until you press Finish notes, then prints everything you said
+```
+
+| Your agent | How |
+|---|---|
+| runs commands in the background and is woken when they end (e.g. Claude Code) | Runs `wait` in the background. Finish notes wakes it. |
+| runs commands only in the foreground | Runs `wait --timeout 540`, and again if nothing came. |
+| neither | Say "notes are done" in the chat; it runs `status`. |
+
+- You can leave notes while the agent is busy. It reads them the next time it waits.
+- If no agent is listening, the page says so and asks you to tell it in the chat.
+- Approvals without notes reach the agent too, 45 seconds after the last one.
+
+What the agent reads:
+
+```text
+NOTE 1 [A2 s02 prompt media/base.jpg area x0.34 y0.55 w0.34 h0.42] Make the jacket dark blue
+APPROVED s01/storyboard
+WAITING  s01/video, s02/prompt
+```
+
+## Features
+
+- **Short codes**: every scene has one, A1, A2, B1. Say "change B1" and the agent knows.
+- **Progress at a glance**: an amber eye waits for you, a green tick is approved.
+- **Large pictures**: click to enlarge, step left and right, click again for full size.
+- **Changed means look again**: an approval ends when the file or the words change.
+- **Three languages**: English, Traditional Chinese, Simplified Chinese.
+- **Only on your computer**: the page opens on `127.0.0.1` and uploads nothing.
+
+![The game version: plan, visuals, build, final](docs/notebridge-game.en.jpg)
+
+## The cel animation editor
+
+This repository also holds **XSheet Studio**: cel animation made from AI stills that you can direct in detail. Characters, light, weather, movement and lip-sync are all adjustable, with no video to generate again.
+
+![Cel animation editor](docs/editor.jpg)
+
+```bash
 pip install -r requirements.txt
 python -m xsheet serve examples/milk-tea
 ```
 
-The editor opens at `http://127.0.0.1:8765/`.
-- Press `Space` to play, adjust playback volume right in the transport bar (`M` to mute).
-- Drag characters directly on stage; fine-tune scale, position, light, weather, and timeline clips in the streamlined 4-tab panel (**Scene / Inspector / Light / Camera**).
-- **VS Code-style layout**: drag the vertical divider or press `Ctrl+B` to collapse the right sidebar (controls stay fixed-width and never reflow), press `Ctrl+J` to collapse the bottom timeline, press `?` for all shortcuts.
-- **Export MP4** renders at 60 fps by default into `examples/milk-tea/out/`. On Windows you can also double-click `start.bat`.
-
-### Templates in the example
-
-| Slot | Options |
-|---|---|
-| Script | The ordering exam / Too-embarrassing drink names / Everything is sold out / The checkout gauntlet (each with its own defaults) |
-| Weather & time | Sunny / Dusk / Rain / Night / Rainy night |
-| Shop front | Classic stand / Japanese wood / Retro night market / Modern café |
-| Flag | Iced bubble tea / Boba milk tea / Coconut jelly |
-| Customer look | Ponytail & blue shirt / Pink bob & yellow hoodie / Harajuku decora / Glam influencer |
-| Passing animal | Orange cat / Black cat / Shiba inu |
-| Clerk | Man (cap, green apron) / Woman (bandana, brick-red apron; the voice is swapped too) |
-
-```bash
-python -m xsheet render examples/milk-tea --variant script=s3 --variant weather=rainy_night --variant pet=shiba
-```
-
-### Make your own (Agent-first, human-in-the-loop)
-
-`xsheet-studio` is designed so an **AI Agent** (Claude Code, Codex, Antigravity, Cursor, etc.) builds the project, while you review and fine-tune position, scale, light, and timing in the browser. Point your agent to [AGENTS.md](AGENTS.md) and [docs/agent-guide.md](docs/agent-guide.md):
-
-```bash
-python -m xsheet new my-scene                       # 1. Create a blank project
-# 2. Agent adds background, transparent PNG character cels (docs/ai-image-guide.en.md), and audio, then writes project.json
-python -m xsheet build my-scene --layout --blinks   # 3. Auto-compute lip-sync, line timing, and blinks
-python -m xsheet validate my-scene --json           # 4. Verify all assets and references
-python -m xsheet render my-scene --preview 1 10 25  # 5. Visual self-check on key frames
-python -m xsheet serve my-scene                     # 6. Review & tweak in browser, then export at 60 fps
-```
-
-Character filename conventions (see [AI image guide](docs/ai-image-guide.en.md)):
-```
-stand_closed / stand_half / stand_open / stand_blink  → ☺ default face
-smile_closed, smile_open …                            → ☺ smile
-walk_01 … walk_08                                     → ▶ walk
-wave_a, wave_b                                        → ▶ wave
-```
-
-### CLI
-
-```bash
-python -m xsheet render my-scene --fps 60
-python -m xsheet render my-scene --preview 3.5 12
-python -m xsheet render my-scene --variant weather=night
-python -m xsheet render my-scene --vertical            # 9:16, the camera follows the speaker
-python -m xsheet build  my-scene --layout --blinks   # re-measure lines, lay them out, make blinks
-python -m xsheet tts    my-scene --yes               # optional: fal.ai MiniMax voices (needs FAL_KEY)
-python -m xsheet gen my-scene --char mina            # draw the missing shots of shots.json with Nano Banana 3 (agy; --backend print = prompts only)
-python -m xsheet host-build my-scene --char mina     # shots -> aligned layers + contact sheet, registered as a layered host
-python -m xsheet pose-sheet poses.png --actions walk:8 jump:4 wave:4   # stick-figure pose sheet
-python -m xsheet sheet my-scene --char mini --src motion.png --grid 4x4 --actions walk:8 jump:4 wave:4   # one picture -> actions
-python -m xsheet live-check my-scene --char mina      # show what live motion will move
-python -m xsheet board serve my-film                  # open the review board (also: new, check, status, reply)
-python -m xsheet validate my-scene --json            # verify assets, references, timing (+ 'anim:' principle hints)
-python -m xsheet audit my-scene                      # squash keeps area, jump arcs, byte-identical re-render
-python -m xsheet audit my-scene/out/my-scene_30fps.mp4 --deshake --plot audit.png   # motion curve: linear plateaus, short holds
-python -m unittest discover -s tests                 # principle checks + editor/renderer parity
-python -m xsheet layers poster.png --names "back hair" "body" --yes   # optional, paid: split a picture into transparent layers with the Gemini API
-```
-
-### AI Agent Automation
-
-`xsheet-studio` is fully operable by CLI/coding agents, HTTP REST workflows, and browser/Playwright agents (via `window.__xsheet` and language-independent `data-testid` selectors). See [AGENTS.md](AGENTS.md) and [docs/agent-guide.md](docs/agent-guide.md).
-
-## v2.2, optimized for Nano Banana 3
-
-![real output: a layered host and a motion sheet](docs/host-demo.gif)
-
-This clip is rendered by code, with no video model. Every picture of Mina was generated with Nano Banana 3, and the originals are in the repo.
-
-- **Layered host**: make a few edits of one picture and the code subtracts them into arm, hair, eye and mouth layers. Gestures pass through drawn in-betweens, hair hangs on springs, and faces and mouths change on their own.
-- **Motion sheet**: one picture holds 16 poses. The code keys them, lines up the feet and turns them into walk, jump and wave actions.
-- **New commands**: `gen`, `host-build`, `pose-sheet`, `sheet`, `layers`.
-
-```bash
-pip install -r requirements-vlog.txt
-python -m xsheet serve examples/host-demo
-```
-
-Every step and the limits: [docs/host-mode.en.md](docs/host-mode.en.md)
-
-![editor](docs/editor.jpg)
-
----
-
-## Why cel animation?
-
-Video models (Sora, Kling, Runway, Veo…) are impressive, but for short pieces with a story, dialogue and many rounds of notes, the same problems keep coming back:
-characters look different from shot to shot, clothes change, backgrounds drift, lips don't match the voice, and every small fix means regenerating the whole clip and hoping for a better roll.
-
-xsheet-studio does it the way Japanese TV animation has for decades, with an exposure sheet (X-sheet) and layered cels.
-**AI only paints the still, layered artwork and the voices. Code does the moving.**
-
-### 1. Everything is controllable, with no re-rolling
-Position, size, layer order, colour, ambient light, weather (sunny / dusk / rain / night / rainy night), camera moves, when each action starts: all of it is a parameter.
-**Drag a slider or a clip and see the result immediately.** You never go back to a video model to hope the next generation is better.
-
-### 2. Characters and sets stay exactly the same
-A character *is* its set of drawings, and the background *is* one image.
-**No face drift, no costume changes, no extra fingers, no wobbling background.** Second 1 and second 60 show the same person, and so do episode 1 and episode 10.
-
-### 3. One set of assets, hundreds of versions
-
-![each script with its default combination, all from one set of assets](docs/variants.png)
-
-A scene can become a **template**. Swap the script, the weather, the shop front, the flag, a character's look, the cat for a dog, or the clerk for someone else, with one click each, and mix them freely.
-Each script comes with its own **default combination** (the checkout script, for example, defaults to night, the Japanese wood stand and the glam customer), and every slot can still be changed afterwards.
-The example ships with 4 scripts × 5 weathers × 4 shop fronts × 3 flags × 4 customer looks × 3 animals × 2 clerks: **5,760 combinations**, each one ready to export.
-
-### 4. Lip-sync is exact and stays exact
-The voice track is the master clock. Mouth shapes (closed / half / open) are computed from loudness and aligned frame by frame.
-Moving characters, changing the weather or adding props never breaks the sync.
-
-### 5. Bring any TTS and any image AI
-- **Voice**: your own recordings or any TTS (ElevenLabs, MiniMax, Azure, OpenAI, GPT-SoVITS…). Drop the audio file in and **the alignment and mouth shapes are done for you**.
-  The example uses **MiniMax speech-2.8-hd** preset voices on [fal.ai](https://fal.ai), and a one-line generator is included.
-- **Images**: Midjourney, GPT image, Gemini, Flux, Stable Diffusion, Codex… whatever you like.
-xsheet-studio is just the skeleton. **The assets, characters, sets and style are yours.**
-
-### 6. Fixed cost, free iterations
-Each character is generated once: a base drawing, mouth and blink variants, and a few action sequences. After that, hundreds of revisions happen locally in real time with zero API cost.
-
-### 7. Same project, same output, every time
-One `project.json` describes the whole piece and always renders the same frames (even the raindrops). Put it in git, collaborate, and come back to it months later.
-
-### 8. Not limited by video-model resolution or length
-Native 1080p (or any size) at 30 / 60 fps, with none of the AI-video flicker or smear, and no "a few seconds per clip" limit.
-
-### 9. Landscape or vertical
-The same project exports 16:9 or **9:16 vertical** (Shorts / Reels / TikTok). In vertical mode the camera **automatically frames whoever is speaking**, pans smoothly when the speaker changes and cuts to reactions such as the speechless smile. Zoom, pan time and subtitle position are adjustable.
-
-### 10. Keeps the hand-made feel
-Drawings change "on twos" like traditional animation, while camera, light and cloth move smoothly at full frame rate, exactly as TV anime does.
-
-### 11. Code-driven motion and effects
-Inspired by Japanese layered cel-animation workflows, `project.json` supports declarative code-driven effects out of the box:
-- **Animated Props & Sprite FX**: `props[].motion` (parabolic throws, bobbing, rotation, scaling) and `props[].frames` (multi-frame splash / spark / flame loops).
-- **Dynamic Hue Shift**: `hue_shift` / `hue_keyframes` on any character or prop to recolor outfits or glowing objects on cue without redrawing.
-- **Code-Driven Water Ripple**: `look.water_ripple` adds real-time horizontal sine-wave water displacement to any static river or ocean background.
-- **CCTV Monitor Filter**: `look.cctv` adds monochrome surveillance tint, horizontal CRT scanlines, and subtle grain.
-- **Anime Speedlines & Impact Shake**: `effects.speedlines` for high-energy action cuts and `camera[].shake` for decaying impact camera shake.
-- **Bilingual Subtitles**: `dialogue[].text2` renders a clean secondary subtitle line underneath `text`.
-
-### 12. Disney's 12 animation principles built in (not "key poses + linear tween")
-Implemented after measuring KANA's "AI × Disney's 12 principles" BEFORE/AFTER video frame by frame — see [docs/animation-principles.md](docs/animation-principles.md):
-- **Slow in / out & arcs**: `move.ease` / `ease_x` / `ease_y`, `move.arc` (jumps keep x linear, y on a gravity parabola with hang time).
-- **Squash & stretch**: `squash` keyframes, feet-anchored, area kept (`sx = 1/sy`).
-- **X-sheet timing**: per-action `rate` (30 = on ones for smears / contacts) and per-drawing `timing: [3, 1, 1, 4]`.
-- **Follow-through**: `props[].follow` hangs hair / tails / scarves on a character with a 240 Hz spring that swings 2–3 times after a stop.
-- **Weight & effort**: `tremble` — 1–2 px body tremor with the head locked.
-- **Smears, impact shake, ink effects**: `smear` (fastest 1–2 frames), impact-style `camera[].shake`, `effects.fx` (dust puffs, shock lines, sweat, impact rings).
-- **Automatic checks**: `anim:` hints in `validate`, `audit` for projects (area, arcs, determinism) and videos (finds constant-speed plateaus).
-- **Demo**: `examples/principles-demo`; `--variant style=before` renders the same scene the linear way for an A/B.
-- Agents load the workflow from `.claude/skills/animation-principles/SKILL.md`.
-
-### 13. Live character motion: morphing eyes / mouth, a head that moves with the voice, hair on springs (v2.1)
-Borrows the "don't swap the picture, change the shape" idea of [Keshin2D](https://github.com/rotejin/Keshin2D) (rotejin, MIT) without a part rig or redrawing: it works on the existing closed / half / open / blink drawings.
-- **Mouth**: lip-sync cues become a continuous openness; in-betweens between closed → half → open are optical-flow morphs.
-- **Blinks**: the open eye is squashed down onto the lower lid frame by frame before the closed drawing appears — no ghosting.
-- **Head**: only the head moves (the body stays). Tilt / turn grow while talking; speech accents give a 2 px head-only nod.
-- **Hair**: found by hair colour (or a mask PNG); roots follow the head, two springs (damping 0.27) swing the tips a beat later.
-- **Ribbons, scarf ends, tassels**: `parts` (a colour + a box) swing on the hair springs (ornaments ride with the head, a scarf keeps its root).
-- Add `"live": {}` to a character; options in [docs/vlog-mode.md](docs/vlog-mode.md#live-motion).
-
-
-### 14. Use your own character (with live motion)
-Any character can be swapped in without code. Live motion (smooth blinks / mouths, head motion, hair) needs to know where the head is and which pixels are hair, so follow these 5 steps:
-
-1. **Drawings**: 4 per pose on the same canvas with the head in the same place: `stand_closed.png`, `stand_half.png`, `stand_open.png`, `stand_blink.png` (`pose_mouth`). Ask the image AI to "change only the mouth and eyes"; small shifts are auto-aligned.
-2. **Into the project**: `characters.<id>.cels / faces` in `project.json`, then add `"live": {}`.
-3. **One-command check**: `python -m xsheet live-check <project> --char <id>` writes `out/live_check_<id>.png`:
-   yellow = mouth / eye boxes that morph, green = the head area that moves (dot = pivot, line = chin), magenta = hair that swings, cyan = ribbons / scarf parts.
-   It prints a suggested `"live"` block and warnings; fix `head.pivot / chin / x0 / x1` (drawing px) if they are off.
-4. **Hair**: the automatic rule is meant for silver / cool-toned long hair (like Yukino).
-   - Short hair or no swing: `"hair": null`
-   - Black / brown hair, or clothes of the hair's colour (warning "hair mask covers 70%"): give masks `"hair": {"mask": "assets/characters/<id>/hair_{pose}.png"}` (white = hair, one per pose)
-5. **Ribbons, scarves, tassels**: `"parts": [{"box": [x0, y0, x1, y1], "rgb": {...}, "follow": "head" or "body"}]`; check the cyan overlay catches only them.
-
-Glasses need nothing: blinks only change pixels that differ between the open / closed drawings, so a frame that is black in both never moves. Check a few frames with `python -m xsheet render <project> --preview 1.0 2.5` before the full render. With one-click host switching (`variants`), every character keeps its own `live` block.
-
-### 15. Layered hosts and motion sheets (v2.2, Nano Banana 3)
-
-![edits of one picture, and the layers made from them](docs/host-layers.png)
-
-When Nano Banana 3 edits a picture, the lines you did not mention barely move (at most 0.27 px over the example's 18 edits). Subtracting two pictures therefore gives a clean layer, and what was hidden behind it is already painted.
-- **Gestures**: `{"char": "mina", "gesture": "wave", "t0": 0.4, "t1": 2.7}`. `smooth` passes through in-betweens, for explaining; `snap` whips the arm in, for counting points.
-- **Motion**: code draws a stick-figure pose sheet, Nano Banana 3 draws the character in every cell, and you get 16 frames at once. A cell is about 256 px, which suits a small full-body figure.
-- **Ways to generate**: Antigravity CLI (`agy`), Gemini on the web plus the clipboard, the Gemini API, or printed prompts for any other image AI.
-- **Note**: the Gemini API itself has no animation output; motion here means many poses in one picture. The API commands follow the official docs and have only been tested against fake responses so far.
-
-> Great for dialogue sketches, short comedy series, explainer characters, VTuber-style shorts, ads, and bilingual interactive episodes.
-> Not built for: big 3D camera rotations or complex continuous full-body fights — generate those shots with a video model and mix them in.
-
----
-
-## How it works
-
-- **Two clocks**: drawings change on a 12 fps clock (on twos), while camera, light, cloth and slides use real time and stay smooth at 30 or 60 fps.
-- **Editor = renderer**: the browser preview is a line-by-line port of `xsheet/render.py`, so what you see is what you export.
-- **Halo clean-up**: the semi-transparent fringe that AI cut-outs often have is removed on load.
-- **Shared light**: every cel is multiplied by one ambient colour, then graded over time with sun dapple and lamp glow, so characters sit *in* the scene instead of looking pasted on.
-
-Format reference: [docs/project-format.md](docs/project-format.md)
-
-## Example assets
-
-The images in `examples/milk-tea/` were generated with an OpenAI image model (via Codex CLI). The voices are MiniMax speech-2.8-hd presets via fal.ai. They are included for demonstration.
-
-Mina in `examples/host-demo/` was generated with Nano Banana 3 (Antigravity CLI and Gemini web); the background is drawn by code.
-
-## 🎬 Vlog mode (v2): a drawn character inside live-action footage
-
-Video plate background, per-frame camera tracking, plate cut-out masks (text behind the trees, character behind the foreground), water-reflection and ground-perspective text, auto relight + light wrap + rim light, contact shadows, a 3D five-layer exploded render and transparent host overlays — no video-generation AI. Guide: [docs/vlog-mode.md](docs/vlog-mode.md) (`pip install -r requirements-vlog.txt`).
+Full guide: [docs/cel-editor.en.md](docs/cel-editor.en.md)
 
 ## License
 
-The code is under the MIT License (see [LICENSE](LICENSE)).
+Code: MIT License (see [LICENSE](LICENSE)). Licences of the example assets are in the [editor guide](docs/cel-editor.en.md#license).

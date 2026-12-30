@@ -11,3 +11,5 @@ __pycache__/
 board.state.json
 board.state.json.tmp
 board.state.lock
+dist/
+board.agent
