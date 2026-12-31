@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""NoteBridge: one local page where a person reviews a film or a game with an AI agent. Python 3.9+, no packages.
+"""h-link: one local page where a person reviews a film or a game with an AI agent. Python 3.9+, no packages.
 
   python board.py new    <folder> [--game]        make a starter board.json for a film, or for a game
   python board.py serve  <folder> [--port 8770]   open the page (127.0.0.1 only)

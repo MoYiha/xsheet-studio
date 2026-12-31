@@ -1,9 +1,9 @@
 ---
-name: notebridge-game
-description: NoteBridge for games. Plan, draw and build a game with the user on one local HTML page instead of long chat messages. Every level or screen has its plan, visuals, build and final; the user approves a step or drops a note on the exact picture or sentence, presses "Finish notes", and that wakes the agent. Use when making a browser game, mini game or prototype with a user who reviews, when they ask to see the game plan or screens, or when they say they left notes. For a film use notebridge-film. Triggers - 做遊戲, 遊戲計畫, 遊戲審核, 註記, 註記好了, 結束註記, 給我看, 開 html, NoteBridge, game board, review the game, leave notes, approve.
+name: h-link-game
+description: h-link for games. Plan, draw and build a game with the user on one local HTML page instead of long chat messages. Every level or screen has its plan, visuals, build and final; the user approves a step or drops a note on the exact picture or sentence, presses "Finish notes", and that wakes the agent. Use when making a browser game, mini game or prototype with a user who reviews, when they ask to see the game plan or screens, or when they say they left notes. For a film use h-link-film. Triggers - 做遊戲, 遊戲計畫, 遊戲審核, 註記, 註記好了, 結束註記, 給我看, 開 html, h-link, game board, review the game, leave notes, approve.
 ---
 
-# NoteBridge for games
+# h-link for games
 
 The user reviews, you make. Pictures, rules and screens are hard to discuss in chat, so put them on one page and let the user point at things.
 Python 3.9+ is enough; nothing to install. The page runs on 127.0.0.1 only and sends nothing anywhere.
@@ -11,7 +11,7 @@ Python 3.9+ is enough; nothing to install. The page runs on 127.0.0.1 only and s
 Set the path of the script once. It is `scripts/board.py` next to this file:
 
 ```bash
-B=.claude/skills/notebridge-game/scripts/board.py
+B=.claude/skills/h-link-game/scripts/board.py
 python $B new    my-board --game          # make a starter board
 python $B serve  my-board          # http://127.0.0.1:8770/ ; run it in the background and leave it running
 python $B check  my-board          # missing files, wrong step names

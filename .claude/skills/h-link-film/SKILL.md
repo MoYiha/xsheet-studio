@@ -1,9 +1,9 @@
 ---
-name: notebridge-film
-description: NoteBridge for films. Work with the user on one local HTML page instead of long chat messages. Every scene has its storyboard, prompt, video and final cut; the user approves a step or drops a note on the exact picture, second or sentence, presses "Finish notes", and that wakes the agent. Use when making a film, short, animation, vlog, ad or tutorial video with a user who reviews, when they ask to see the storyboard, prompts or clips, or when they say they left notes. For a game use notebridge-game. Triggers - 審片, 審片板, 分鏡表, 註記, 註記好了, 結束註記, 給我看, 開 html, 審核, NoteBridge, review board, storyboard page, leave notes, approve.
+name: h-link-film
+description: h-link for films. Work with the user on one local HTML page instead of long chat messages. Every scene has its storyboard, prompt, video and final cut; the user approves a step or drops a note on the exact picture, second or sentence, presses "Finish notes", and that wakes the agent. Use when making a film, short, animation, vlog, ad or tutorial video with a user who reviews, when they ask to see the storyboard, prompts or clips, or when they say they left notes. For a game use h-link-game. Triggers - 審片, 審片板, 分鏡表, 註記, 註記好了, 結束註記, 給我看, 開 html, 審核, h-link, review board, storyboard page, leave notes, approve.
 ---
 
-# NoteBridge for films
+# h-link for films
 
 The user reviews, you make. Pictures, prompts and clips are hard to discuss in chat, so put them on one page and let the user point at things.
 Python 3.9+ is enough; nothing to install. The page runs on 127.0.0.1 only and sends nothing anywhere.
@@ -11,7 +11,7 @@ Python 3.9+ is enough; nothing to install. The page runs on 127.0.0.1 only and s
 Set the path of the script once. It is `scripts/board.py` next to this file:
 
 ```bash
-B=.claude/skills/notebridge-film/scripts/board.py
+B=.claude/skills/h-link-film/scripts/board.py
 python $B new    my-board          # make a starter board
 python $B serve  my-board          # http://127.0.0.1:8770/ ; run it in the background and leave it running
 python $B check  my-board          # missing files, wrong step names

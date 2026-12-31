@@ -1,16 +1,16 @@
 # -*- coding: utf-8 -*-
-"""NoteBridge: approvals follow the files, notes survive, nothing outside the folder is served."""
+"""h-link: approvals follow the files, notes survive, nothing outside the folder is served."""
 import filecmp, http.client, json, os, re, runpy, shutil, tempfile, threading, time, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKILL = os.path.join(ROOT, ".claude", "skills", "notebridge-film")
+SKILL = os.path.join(ROOT, ".claude", "skills", "h-link-film")
 B = runpy.run_path(os.path.join(SKILL, "scripts", "board.py"))
 
 
 class TestBoard(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp(); self.dir = os.path.join(self.tmp, "film")
-        shutil.copytree(os.path.join(ROOT, "examples", "notebridge-film"), self.dir, ignore=shutil.ignore_patterns("board.state*"))
+        shutil.copytree(os.path.join(ROOT, "examples", "h-link-film"), self.dir, ignore=shutil.ignore_patterns("board.state*"))
         with open(os.path.join(self.tmp, "secret.jpg"), "wb") as f: f.write(b"x")
         self.srv = B["Server"](("127.0.0.1", 0), None); self.port = self.srv.server_address[1]
         self.srv.RequestHandlerClass = B["make_handler"](self.dir, f"127.0.0.1:{self.port}")
@@ -32,7 +32,7 @@ class TestBoard(unittest.TestCase):
         return self.ask("POST", "/api/approve", {"scene": "s02", "step": "prompt", "on": on, "stamp": stamp or self.scene()["stamps"]["prompt"]})[0]
 
     def test_example_is_complete(self):
-        for name in ("notebridge-film", "notebridge-game"):
+        for name in ("h-link-film", "h-link-game"):
             self.assertEqual(B["check"](os.path.join(ROOT, "examples", name)), [])
 
     def test_new_boards_for_film_and_game(self):
@@ -111,7 +111,7 @@ class TestBoard(unittest.TestCase):
 
     def test_film_and_game_use_the_same_board(self):
         for d in ("board", "scripts"):
-            a, b = (os.path.join(ROOT, ".claude", "skills", n, d) for n in ("notebridge-film", "notebridge-game"))
+            a, b = (os.path.join(ROOT, ".claude", "skills", n, d) for n in ("h-link-film", "h-link-game"))
             names = [n for n in os.listdir(a) if n != "__pycache__"]
             self.assertEqual(filecmp.cmpfiles(a, b, names, shallow=False)[0], names, "run python tools/pack.py sync")
 
