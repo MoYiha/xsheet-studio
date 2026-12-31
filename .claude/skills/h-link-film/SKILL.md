@@ -100,6 +100,7 @@ WAITING  s03/video
 - Steps: `storyboard`, `prompt`, `video`, `final`. Change them with a top-level `"steps": [...]`, and name new ones in
   `"stepNames": {"music": {"en": "Music", "zh-TW": "音樂"}}`.
 - States: `todo`, `work` (you are on it), `review` (the user's turn), `ok`.
+- Coloured labels on pictures and videos: top-level `"labels"`, a list of `{"text": "Draft", "color": "#ffc233", "src": ["media/anna.jpg"]}`. Use them to tell drafts from real screens. They do not change approvals.
 - Blocks: `text` (`text`, `**bold**` works), `images` (`items` with `src` and `caption`), `video` and `audio` (`src`), `prompt` (`file` or
   `text`; `"open": true` shows it unfolded), `table` (`rows`, first row is the head), `link` (`href` with http, `text`). Any block can have a `title`.
   A block with `step` shows only on that tab. A block without it shows on all.
