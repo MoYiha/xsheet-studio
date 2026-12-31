@@ -35,6 +35,18 @@ This repository contains two tools. Each works on its own:
 
 *h-link for games in use (Traditional Chinese interface). Green "Game" labels mark actual game screens, the yellow label marks a visual draft, and a note is being written in the middle.*
 
+## Start with one sentence
+
+Once the [download](#pick-a-download) is in place, tell your AI agent:
+
+| You want to make | Say this |
+|---|---|
+| A film | "Use h-link to make this film for me. It is about ___." |
+| A game | "Use h-link to make this game for me. You play by ___." |
+| A 2D animation | "Use XSheet to make this 2D animation for me. It is about ___." |
+
+Fill in the blank with your idea, and the agent asks for whatever is missing. If it does not recognize h-link, ask it to read `SKILL.md` in the h-link folder first. If it does not recognize XSheet, ask it to read `AGENTS.md` in the XSheet Studio folder first.
+
 ## The problem it solves
 
 Making a film or game with an AI agent usually means jumping between VS Code, a terminal, folders, and a video player, and describing visual issues in words: "the left hand in the third image."
@@ -103,13 +115,17 @@ git clone --depth 1 https://github.com/lovemage/xsheet-studio.git
 
 **2. Tell the agent what to make**
 
+One short sentence is enough. To settle reviews and costs up front, say it like this:
+
 > Film: "Use h-link-film to make a 60-second short about ___. Post every step to the page for my notes, and move on only after I approve. Ask me before doing anything that costs money."
 
 > Game: "Use h-link-game to make a small game: ___. Plan first, then design the screens. Write code only after I approve them."
 
+> 2D animation: "Use XSheet to make a 30-second 2D animation: ___. Tell me first which pictures and voices you need. Open the editor to show me the result, and export the MP4 after I approve. Ask me before doing anything that costs money."
+
 **3. Review, leave notes, and click Finish notes**
 
-The agent starts the page and gives you the link. To preview it first, run the example yourself, and your browser opens by itself:
+With h-link, the agent starts the page and gives you the link. To preview it first, run the example yourself, and your browser opens by itself:
 
 ```bash
 python .claude/skills/h-link-film/scripts/board.py serve .claude/skills/h-link-film/example
