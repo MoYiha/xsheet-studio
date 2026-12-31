@@ -7,6 +7,34 @@ For films and for games. One button does most of it: Note.
 
 ![h-link: a note on a picture wakes the AI agent](docs/h-link-cover.jpg)
 
+## h-link or XSheet: which one do you need?
+
+This repository holds two tools. Each works on its own:
+
+- **h-link** is a page for reviewing. The AI agent puts its work there, you write notes on it, and the agent reads them and makes the changes.
+- **XSheet Studio** is an editor for making animation. You bring AI stills, adjust the characters, light, movement and lip-sync yourself, and export an MP4.
+
+| | h-link | XSheet Studio |
+|---|---|---|
+| Who makes the changes | The AI agent, from your notes | You, directly in the editor, or an agent for you |
+| What it handles | Pictures, prompts, videos and game screens, made with any tool | Cel animation built from still pictures |
+| What you end up with | Work you have approved scene by scene, with a record of it | An MP4 animation |
+| What to install | Python 3.9 or later | Python 3.9 or later, ffmpeg and the packages in `requirements.txt` |
+
+**When to use which**
+
+| Your situation | Use |
+|---|---|
+| An agent is making a film, and you want to check storyboard, prompts and clips scene by scene | h-link for films |
+| An agent is making a game, and you want to compare the visual drafts with the real game | h-link for games |
+| You have stills of characters and backgrounds, and want them to move and talk | XSheet Studio |
+| You want to change the weather, movement or lines without generating a video again | XSheet Studio |
+| You are animating in XSheet and also want to review scene by scene | Both: make it in XSheet, then put the exported video on h-link for notes |
+
+![h-link for games in use: game screens next to the visual draft, with a UI note being written on level 1](docs/h-link-board.jpg)
+
+*h-link for games in real use (Traditional Chinese interface). Green "Game" labels mark real game screens, the yellow label marks a visual draft, and a note is being written in the middle.*
+
 ## The problem it solves
 
 Making a film or a game with an AI agent usually means jumping between VS Code, a terminal, folders and a video player, and describing things in words: "the left hand in the third picture".
