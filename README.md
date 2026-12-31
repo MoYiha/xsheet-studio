@@ -1,19 +1,19 @@
-# NoteBridge 註記大師
+# h-link
 
 **在一個網頁上看圖、寫註記，AI Agent 自己醒來修改。**
 做影片、做遊戲都能用。整個過程只需要一個「註記」按鈕。
 
 [English README](README.en.md)
 
-![NoteBridge：在畫面上放一個註記，AI Agent 就醒來工作](docs/notebridge-cover.jpg)
+![h-link：在畫面上放一個註記，AI Agent 就醒來工作](docs/h-link-cover.jpg)
 
 ## 它解決什麼問題
 
 跟 AI Agent 做影片或遊戲時，你通常要在 VS Code、終端機、資料夾和播放器之間一直切換，還要用文字描述「第三張圖左邊那隻手」。
 
-NoteBridge 把這些全部放進一個網頁：
+h-link 把這些全部放進一個網頁：
 
-| 平常的做法 | 用 NoteBridge |
+| 平常的做法 | 用 h-link |
 |---|---|
 | 圖片、提示詞、影片散在不同資料夾 | 每一段的圖片、提示詞、影片、定稿都在同一頁 |
 | 用文字描述哪裡要改 | 直接點在畫面上，圖片和影片可以拖曳框選 |
@@ -25,7 +25,7 @@ NoteBridge 把這些全部放進一個網頁：
 
 ## 怎麼運作
 
-![在圖片上框選外套，寫下要改的地方](docs/notebridge-note.jpg)
+![在圖片上框選外套，寫下要改的地方](docs/h-link-note.jpg)
 
 1. **Agent 把作品放上網頁**，然後開始等你。右上角會顯示「Agent 等你註記」。
 2. **你按「註記」**，點圖片、影片或文字，寫下要改什麼。沒有問題的地方就按「通過」。
@@ -34,18 +34,18 @@ NoteBridge 把這些全部放進一個網頁：
 
 等待的時候，Agent 只是讓一個小程式看著本機的檔案，不會消耗 token。
 
-![按下結束註記以後，網頁顯示已送出，Agent 開始讀](docs/notebridge-sent.jpg)
+![按下結束註記以後，網頁顯示已送出，Agent 開始讀](docs/h-link-sent.jpg)
 
 ## 選一個下載
 
 | 套件 | 適合 | 只下載這一個 |
 |---|---|---|
-| **NoteBridge 影片版** | 短片、動畫、Vlog、廣告、教學影片。步驟：分鏡 → 提示詞 → 影片 → 定稿 | [下載 ZIP](https://github.com/lovemage/xsheet-studio/releases/latest/download/notebridge-film.zip) |
-| **NoteBridge 遊戲版** | 網頁遊戲、小遊戲、原型。步驟：計畫 → 畫面 → 製作 → 定稿 | [下載 ZIP](https://github.com/lovemage/xsheet-studio/releases/latest/download/notebridge-game.zip) |
+| **h-link 影片版** | 短片、動畫、Vlog、廣告、教學影片。步驟：分鏡 → 提示詞 → 影片 → 定稿 | [下載 ZIP](https://github.com/lovemage/xsheet-studio/releases/latest/download/h-link-film.zip) |
+| **h-link 遊戲版** | 網頁遊戲、小遊戲、原型。步驟：計畫 → 畫面 → 製作 → 定稿 | [下載 ZIP](https://github.com/lovemage/xsheet-studio/releases/latest/download/h-link-game.zip) |
 | **賽璐珞動畫編輯器** | 用 AI 靜態圖做可以精細調整的動畫 | [下載 ZIP](https://github.com/lovemage/xsheet-studio/releases/latest/download/cel-editor.zip) |
 | **三合一** | 三個都要 | [下載 ZIP](https://github.com/lovemage/xsheet-studio/releases/latest/download/all-in-one.zip) |
 
-兩個 NoteBridge 只需要 Python 3.9 以上，不用安裝其他套件。影片版和遊戲版的網頁相同，差別在步驟和教 Agent 的說明。
+兩個 h-link 只需要 Python 3.9 以上，不用安裝其他套件。影片版和遊戲版的網頁相同，差別在步驟和教 Agent 的說明。
 
 ### 用 git clone
 
@@ -53,10 +53,10 @@ NoteBridge 把這些全部放進一個網頁：
 
 ```bash
 # 影片版
-git clone -b notebridge-film --single-branch --depth 1 https://github.com/lovemage/xsheet-studio.git .claude/skills/notebridge-film
+git clone -b h-link-film --single-branch --depth 1 https://github.com/lovemage/xsheet-studio.git .claude/skills/h-link-film
 
 # 遊戲版
-git clone -b notebridge-game --single-branch --depth 1 https://github.com/lovemage/xsheet-studio.git .claude/skills/notebridge-game
+git clone -b h-link-game --single-branch --depth 1 https://github.com/lovemage/xsheet-studio.git .claude/skills/h-link-game
 
 # 賽璐珞動畫編輯器
 git clone -b cel-editor --single-branch --depth 1 https://github.com/lovemage/xsheet-studio.git xsheet-cel-editor
@@ -74,23 +74,23 @@ git clone --depth 1 https://github.com/lovemage/xsheet-studio.git
 
 **2. 對 Agent 說**
 
-> 影片：「用 notebridge-film 幫我做一支 60 秒的短片，主題是＿＿。每一步都放到網頁讓我註記，我通過以後才做下一步。需要花錢的先問我。」
+> 影片：「用 h-link-film 幫我做一支 60 秒的短片，主題是＿＿。每一步都放到網頁讓我註記，我通過以後才做下一步。需要花錢的先問我。」
 
-> 遊戲：「用 notebridge-game 幫我做一個小遊戲：＿＿。先寫計畫，再出畫面，我通過以後才開始寫程式。」
+> 遊戲：「用 h-link-game 幫我做一個小遊戲：＿＿。先寫計畫，再出畫面，我通過以後才開始寫程式。」
 
 **3. 看網頁、寫註記、按「結束註記」**
 
 想先看看長什麼樣子，可以打開範例：
 
 ```bash
-python .claude/skills/notebridge-film/scripts/board.py serve .claude/skills/notebridge-film/example
+python .claude/skills/h-link-film/scripts/board.py serve .claude/skills/h-link-film/example
 ```
 
-三合一版本請用 `python -m xsheet board serve examples/notebridge-film`（遊戲是 `examples/notebridge-game`）。
+三合一版本請用 `python -m xsheet board serve examples/h-link-film`（遊戲是 `examples/h-link-game`）。
 
 ## Agent 怎麼接上這個網頁
 
-完整說明寫在 [影片版 SKILL.md](.claude/skills/notebridge-film/SKILL.md) 和 [遊戲版 SKILL.md](.claude/skills/notebridge-game/SKILL.md)，Agent 讀完就會用。重點只有一個指令：
+完整說明寫在 [影片版 SKILL.md](.claude/skills/h-link-film/SKILL.md) 和 [遊戲版 SKILL.md](.claude/skills/h-link-game/SKILL.md)，Agent 讀完就會用。重點只有一個指令：
 
 ```bash
 python board.py wait my-board     # 一直等到你按「結束註記」，再把你說的全部印出來
@@ -123,7 +123,7 @@ WAITING  s01/video, s02/prompt
 - **三種語言**：繁體中文、簡體中文、English。
 - **只在你的電腦上**：網頁只開在 `127.0.0.1`，不會上傳任何內容。
 
-![遊戲版：計畫、畫面、製作、定稿](docs/notebridge-game.jpg)
+![遊戲版：計畫、畫面、製作、定稿](docs/h-link-game.jpg)
 
 ## 賽璐珞動畫編輯器
 

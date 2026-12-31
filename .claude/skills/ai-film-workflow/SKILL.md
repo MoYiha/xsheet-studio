@@ -5,7 +5,7 @@ description: Make a story film with AI pictures and AI video clips, from idea to
 
 # AI film workflow
 
-You make, the user reviews. Every step goes on the review board (`notebridge-film` skill) and waits for the user there.
+You make, the user reviews. Every step goes on the review board (`h-link-film` skill) and waits for the user there.
 
 | Step | You make | On the board |
 |---|---|---|

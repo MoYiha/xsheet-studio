@@ -1,16 +1,16 @@
 # -*- coding: utf-8 -*-
 """Build the separate downloads from this repository. Python 3.9+ and git, no packages.
 
-  python tools/pack.py sync       copy the shared board (page + board.py) from notebridge-film to notebridge-game
-  python tools/pack.py zip        dist/notebridge-film.zip, notebridge-game.zip, cel-editor.zip, all-in-one.zip
-  python tools/pack.py branches   local branches notebridge-film, notebridge-game, cel-editor (push them yourself)
+  python tools/pack.py sync       copy the shared board (page + board.py) from h-link-film to h-link-game
+  python tools/pack.py zip        dist/h-link-film.zip, h-link-game.zip, cel-editor.zip, all-in-one.zip
+  python tools/pack.py branches   local branches h-link-film, h-link-game, cel-editor (push them yourself)
 
 Only files that git tracks go into a package, taken from the last commit."""
 import os, shutil, subprocess, sys, tempfile, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILLS = ".claude/skills/"
-FILM, GAME = SKILLS + "notebridge-film/", SKILLS + "notebridge-game/"
+FILM, GAME = SKILLS + "h-link-film/", SKILLS + "h-link-game/"
 SHARED = ("board/", "scripts/")
 
 
@@ -29,12 +29,12 @@ def packages():
         r = {f[len(home):]: f for f in files if f.startswith(home)}
         r.update({"example/" + f[len(example):]: f for f in files if f.startswith(example)})
         r.update({"LICENSE": "LICENSE"}); r.update(dict(more)); return r
-    away = (FILM, GAME, SKILLS + "ai-film-workflow/", "examples/notebridge-", "tools/", "tests/test_board.py", "docs/notebridge", "docs/cel-editor", "README")
+    away = (FILM, GAME, SKILLS + "ai-film-workflow/", "examples/h-link-", "tools/", "tests/test_board.py", "docs/h-link", "docs/cel-editor", "README")
     cel = {f: f for f in files if not f.startswith(away)}
     cel["README.md"], cel["README.en.md"] = "docs/cel-editor.md", "docs/cel-editor.en.md"
     return {
-        "notebridge-film": skill(FILM, "examples/notebridge-film/", ("film-workflow.md", SKILLS + "ai-film-workflow/SKILL.md")),
-        "notebridge-game": skill(GAME, "examples/notebridge-game/"),
+        "h-link-film": skill(FILM, "examples/h-link-film/", ("film-workflow.md", SKILLS + "ai-film-workflow/SKILL.md")),
+        "h-link-game": skill(GAME, "examples/h-link-game/"),
         "cel-editor": cel,
         "all-in-one": {f: f for f in files},
     }

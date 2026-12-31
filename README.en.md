@@ -1,19 +1,19 @@
-# NoteBridge
+# h-link
 
 **Look at the work on one web page, leave notes on it, and your AI agent wakes up and fixes them.**
 For films and for games. One button does most of it: Note.
 
 [中文說明](README.md)
 
-![NoteBridge: a note on a picture wakes the AI agent](docs/notebridge-cover.jpg)
+![h-link: a note on a picture wakes the AI agent](docs/h-link-cover.jpg)
 
 ## The problem it solves
 
 Making a film or a game with an AI agent usually means jumping between VS Code, a terminal, folders and a video player, and describing things in words: "the left hand in the third picture".
 
-NoteBridge puts all of it on one page:
+h-link puts all of it on one page:
 
-| The usual way | With NoteBridge |
+| The usual way | With h-link |
 |---|---|
 | Pictures, prompts and clips in different folders | Pictures, prompt, clip and final cut of each scene on one page |
 | Describe in words what is wrong | Click on it, or drag a box on a picture or video |
@@ -25,7 +25,7 @@ Keep one terminal or VS Code window open for the agent to work in. You look and 
 
 ## How it works
 
-![A box around the jacket, with a note about what to change](docs/notebridge-note.en.jpg)
+![A box around the jacket, with a note about what to change](docs/h-link-note.en.jpg)
 
 1. **The agent puts its work on the page** and starts listening. The top bar says "Agent is listening".
 2. **You press Note**, click a picture, video or sentence, and write what should change. Press "Approve" where it is fine.
@@ -34,18 +34,18 @@ Keep one terminal or VS Code window open for the agent to work in. You look and 
 
 While it waits, a small program watches a local file. Waiting costs no tokens.
 
-![After Finish notes the page says the agent is reading](docs/notebridge-sent.en.jpg)
+![After Finish notes the page says the agent is reading](docs/h-link-sent.en.jpg)
 
 ## Pick a download
 
 | Package | For | Only this one |
 |---|---|---|
-| **NoteBridge for films** | Shorts, animation, vlogs, ads, tutorials. Steps: storyboard → prompt → video → final | [ZIP](https://github.com/lovemage/xsheet-studio/releases/latest/download/notebridge-film.zip) |
-| **NoteBridge for games** | Browser games, mini games, prototypes. Steps: plan → visuals → build → final | [ZIP](https://github.com/lovemage/xsheet-studio/releases/latest/download/notebridge-game.zip) |
+| **h-link for films** | Shorts, animation, vlogs, ads, tutorials. Steps: storyboard → prompt → video → final | [ZIP](https://github.com/lovemage/xsheet-studio/releases/latest/download/h-link-film.zip) |
+| **h-link for games** | Browser games, mini games, prototypes. Steps: plan → visuals → build → final | [ZIP](https://github.com/lovemage/xsheet-studio/releases/latest/download/h-link-game.zip) |
 | **Cel animation editor** | Directable animation from AI stills | [ZIP](https://github.com/lovemage/xsheet-studio/releases/latest/download/cel-editor.zip) |
 | **All in one** | All three | [ZIP](https://github.com/lovemage/xsheet-studio/releases/latest/download/all-in-one.zip) |
 
-Both NoteBridge packages need only Python 3.9+ and nothing to install. The page is the same; the steps and the instructions for the agent differ.
+Both h-link packages need only Python 3.9+ and nothing to install. The page is the same; the steps and the instructions for the agent differ.
 
 ### With git clone
 
@@ -53,10 +53,10 @@ Run the line you need inside your own project folder:
 
 ```bash
 # films
-git clone -b notebridge-film --single-branch --depth 1 https://github.com/lovemage/xsheet-studio.git .claude/skills/notebridge-film
+git clone -b h-link-film --single-branch --depth 1 https://github.com/lovemage/xsheet-studio.git .claude/skills/h-link-film
 
 # games
-git clone -b notebridge-game --single-branch --depth 1 https://github.com/lovemage/xsheet-studio.git .claude/skills/notebridge-game
+git clone -b h-link-game --single-branch --depth 1 https://github.com/lovemage/xsheet-studio.git .claude/skills/h-link-game
 
 # cel animation editor
 git clone -b cel-editor --single-branch --depth 1 https://github.com/lovemage/xsheet-studio.git xsheet-cel-editor
@@ -74,23 +74,23 @@ git clone --depth 1 https://github.com/lovemage/xsheet-studio.git
 
 **2. Tell the agent**
 
-> Film: "Use notebridge-film to make a 60-second short about ___. Put every step on the page for my notes, and go on only after I approve. Ask me before anything that costs money."
+> Film: "Use h-link-film to make a 60-second short about ___. Put every step on the page for my notes, and go on only after I approve. Ask me before anything that costs money."
 
-> Game: "Use notebridge-game to make a small game: ___. Plan first, then the screens. Write code only after I approve them."
+> Game: "Use h-link-game to make a small game: ___. Plan first, then the screens. Write code only after I approve them."
 
 **3. Look, leave notes, press Finish notes**
 
 To see the page first, open the example:
 
 ```bash
-python .claude/skills/notebridge-film/scripts/board.py serve .claude/skills/notebridge-film/example
+python .claude/skills/h-link-film/scripts/board.py serve .claude/skills/h-link-film/example
 ```
 
-In the all-in-one package: `python -m xsheet board serve examples/notebridge-film` (or `examples/notebridge-game`).
+In the all-in-one package: `python -m xsheet board serve examples/h-link-film` (or `examples/h-link-game`).
 
 ## How an agent connects
 
-Everything is in the [film SKILL.md](.claude/skills/notebridge-film/SKILL.md) and the [game SKILL.md](.claude/skills/notebridge-game/SKILL.md). The heart of it is one command:
+Everything is in the [film SKILL.md](.claude/skills/h-link-film/SKILL.md) and the [game SKILL.md](.claude/skills/h-link-game/SKILL.md). The heart of it is one command:
 
 ```bash
 python board.py wait my-board     # sleeps until you press Finish notes, then prints everything you said
@@ -123,7 +123,7 @@ WAITING  s01/video, s02/prompt
 - **Three languages**: English, Traditional Chinese, Simplified Chinese.
 - **Only on your computer**: the page opens on `127.0.0.1` and uploads nothing.
 
-![The game version: plan, visuals, build, final](docs/notebridge-game.en.jpg)
+![The game version: plan, visuals, build, final](docs/h-link-game.en.jpg)
 
 ## The cel animation editor
 
